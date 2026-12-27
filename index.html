@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,9 +44,12 @@
     .auth-field-label { font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: -8px; }
     .auth-card input { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 13.5px; outline: none; }
     .auth-card input:focus { border-color: #0e4a8a; box-shadow: 0 0 0 3px rgba(14, 74, 138, 0.14); }
-    .auth-submit { margin-top: 4px; width: 100%; justify-content: center; padding: 11px 16px; border-radius: 999px; font-size: 13.5px; background: #0c2244; color: #f6e7c6; border-color: #0c2244; }
+    .auth-actions { display: flex; gap: 8px; margin-top: 4px; }
+    .auth-submit { flex: 1; justify-content: center; padding: 11px 16px; border-radius: 999px; font-size: 13.5px; background: #0c2244; color: #f6e7c6; border-color: #0c2244; }
     .auth-submit:hover { background: #14366b; }
-    .auth-status { color: #b91c1c; font-weight: 600; min-height: 18px; }
+    .auth-diag { padding: 11px 14px; border-radius: 999px; font-size: 12.5px; background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+    .auth-status { color: #b91c1c; font-weight: 600; min-height: 20px; line-height: 1.45; }
+    .auth-status.ok { color: #15803d; }
 
     .os-shell { min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 148px; }
     .top-bar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: rgba(7, 17, 38, 0.66); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
@@ -105,186 +108,55 @@
     .sub-kpi { font-size: 10.5px; color: #e2e8f0; margin-top: 4px; }
     .sub-kpi.vip-link { color: #f6e7c6; text-decoration: underline; cursor: pointer; }
 
-    .bottom-stack {
-      position: fixed;
-      left: 0; right: 0; bottom: 12px;
-      z-index: 1200;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-      pointer-events: none;
-      padding: 0 16px;
-    }
-    .hours-ticker {
-      pointer-events: auto;
-      width: min(1180px, 100%);
-      height: 36px;
-      border-radius: 0 16px 16px 0;
-      overflow: hidden;
-      display: flex; align-items: stretch;
-      background: rgba(15, 23, 42, 0.84);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(248, 113, 113, 0.7);
-      box-shadow: 0 10px 28px rgba(185, 28, 28, 0.36);
-      cursor: pointer;
-    }
+    .bottom-stack { position: fixed; left: 0; right: 0; bottom: 12px; z-index: 1200; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; padding: 0 16px; }
+    .hours-ticker { pointer-events: auto; width: min(1180px, 100%); height: 36px; border-radius: 0 16px 16px 0; overflow: hidden; display: flex; align-items: stretch; background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(16px); border: 1px solid rgba(248, 113, 113, 0.7); box-shadow: 0 10px 28px rgba(185, 28, 28, 0.36); cursor: pointer; }
     .hours-ticker.vip { border-color: rgba(251, 191, 36, 0.75); box-shadow: 0 10px 28px rgba(180, 83, 9, 0.35); }
     .hours-ticker.info { border-color: rgba(56, 189, 248, 0.75); box-shadow: 0 10px 28px rgba(3, 105, 161, 0.35); }
-    .ticker-badge {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 0 14px;
-      background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%);
-      color: #ffffff;
-      font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
-      white-space: nowrap; flex-shrink: 0;
-    }
+    .ticker-badge { display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%); color: #ffffff; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
     .ticker-badge.vip { background: linear-gradient(90deg, #b45309 0%, #d97706 100%); }
     .ticker-badge.info { background: linear-gradient(90deg, #0369a1 0%, #0284c7 100%); }
     .ticker-dot { width: 7px; height: 7px; border-radius: 50%; background: #fef08a; box-shadow: 0 0 8px #fef08a; animation: pulseDot 1.6s infinite; }
     @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    .ticker-clock {
-      display: inline-flex; align-items: center;
-      padding: 0 12px;
-      background: var(--gold); color: #091731;
-      font-size: 11.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
-      clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%);
-      padding-right: 18px;
-    }
+    .ticker-clock { display: inline-flex; align-items: center; padding: 0 12px; background: var(--gold); color: #091731; font-size: 11.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0; clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%); padding-right: 18px; }
     .ticker-track-wrap { position: relative; flex: 1; overflow: hidden; display: flex; align-items: center; }
-    .ticker-track {
-      display: inline-flex; align-items: center; gap: 28px;
-      white-space: nowrap;
-      padding-left: 16px;
-      font-size: 12.5px; font-weight: 600; color: #f8fafc;
-      animation: rollTicker 28s linear infinite;
-    }
+    .ticker-track { display: inline-flex; align-items: center; gap: 28px; white-space: nowrap; padding-left: 16px; font-size: 12.5px; font-weight: 600; color: #f8fafc; animation: rollTicker 28s linear infinite; }
     .hours-ticker:hover .ticker-track { animation-play-state: paused; }
-    @keyframes rollTicker {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+    @keyframes rollTicker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     .ticker-sep { color: var(--gold); font-weight: 800; }
 
-    .dock {
-      pointer-events: auto;
-      display: flex; align-items: flex-end; gap: 8px;
-      overflow-x: visible; max-width: 100%;
-      padding: 10px 18px;
-      border-radius: 26px;
-      background: rgba(8, 20, 44, 0.56);
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 44px rgba(0, 0, 0, 0.48);
-    }
-    .dock-btn {
-      position: relative;
-      width: 48px; height: 48px;
-      border-radius: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text);
-      font-size: 18px; font-weight: 700; cursor: pointer; flex-shrink: 0;
-      display: grid; place-items: center;
-      transform-origin: bottom center;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease;
-    }
-    .dock-btn::after {
-      content: attr(data-tooltip);
-      position: absolute;
-      bottom: calc(100% + 10px);
-      left: 50%;
-      transform: translateX(-50%) translateY(4px);
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: rgba(6, 15, 34, 0.92);
-      border: 1px solid rgba(212, 175, 106, 0.45);
-      color: #f6e7c6;
-      font-size: 11px; font-weight: 700;
-      white-space: nowrap;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.14s ease, transform 0.14s ease;
-    }
+    .dock { pointer-events: auto; display: flex; align-items: flex-end; gap: 8px; overflow-x: visible; max-width: 100%; padding: 10px 18px; border-radius: 26px; background: rgba(8, 20, 44, 0.56); backdrop-filter: blur(20px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.24); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 44px rgba(0, 0, 0, 0.48); }
+    .dock-btn { position: relative; width: 48px; height: 48px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.1); color: var(--text); font-size: 18px; font-weight: 700; cursor: pointer; flex-shrink: 0; display: grid; place-items: center; transform-origin: bottom center; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease; }
+    .dock-btn::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(4px); padding: 4px 9px; border-radius: 8px; background: rgba(6, 15, 34, 0.92); border: 1px solid rgba(212, 175, 106, 0.45); color: #f6e7c6; font-size: 11px; font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.14s ease, transform 0.14s ease; }
     .dock-btn:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
     .dock-btn.dock-hover { transform: scale(1.38) translateY(-10px); background: rgba(212, 175, 106, 0.28); border-color: rgba(212, 175, 106, 0.72); z-index: 4; }
     .dock-btn.dock-near { transform: scale(1.16) translateY(-4px); background: rgba(255, 255, 255, 0.18); z-index: 2; }
     .dock-sep { width: 1px; height: 30px; background: var(--border); flex-shrink: 0; margin: 0 2px; }
     .dock-task { height: 44px; padding: 0 13px; border-radius: 12px; border: 1px solid rgba(212, 175, 106, 0.55); background: rgba(212, 175, 106, 0.2); color: #f6e7c6; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .dock-task:hover { background: rgba(212, 175, 106, 0.32); }
 
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.app-mode { padding: 0; background: #071329; }
     .modal-backdrop.open { display: flex; }
     .modal-card { width: min(640px, 100%); background: #0c2244; border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow: auto; }
-    .modal-card.wide { width: 96vw; max-width: 1580px; height: 91vh; overflow: hidden; background: linear-gradient(180deg, rgba(16, 33, 58, 0.96) 0%, rgba(11, 23, 42, 0.98) 100%); border-color: rgba(148, 163, 184, 0.28); border-radius: 20px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65); }
+    .modal-card.wide { width: 96vw; max-width: 1580px; height: 91vh; overflow: hidden; background: linear-gradient(180deg, rgba(16, 33, 58, 0.96) 0%, rgba(11, 23, 42, 0.98) 100%); border-color: rgba(148, 163, 184, 0.28); border-radius: 20px; }
     .modal-card.fullscreen-app { width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; border: none; padding: 10px 14px 14px; gap: 10px; }
     .win-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 2px; border-bottom: 1px solid var(--border); }
     input, select { padding: 9px 11px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.85); color: #f8fafc; font-size: 13px; }
-    input:focus, select:focus { outline: none; border-color: rgba(212, 175, 106, 0.7); box-shadow: 0 0 0 2px rgba(212, 175, 106, 0.16); }
     .btn { padding: 8px 13px; border-radius: 9px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(30, 41, 59, 0.85); color: #f8fafc; cursor: pointer; font-weight: 600; font-size: 12.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-    .btn:hover { border-color: rgba(212, 175, 106, 0.55); background: rgba(51, 65, 85, 0.9); }
     .btn.gold { background: #d6b26e; color: #0b1628; border-color: #d6b26e; font-weight: 700; }
-    .btn.gold:hover { background: #e3c283; }
-    .log-box { white-space: pre-line; font-size: 12px; max-height: 220px; overflow-y: auto; color: #e2e8f0; }
-
+    .log-box { white-space: pre-line; font-size: 12px; max-height: 220px; overflow-y: auto; }
     .draft-list { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow: auto; }
     .draft-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: rgba(7, 21, 46, 0.72); font-size: 12.5px; }
     .confirm-box { padding: 12px; border-radius: 12px; border: 1px solid rgba(212, 175, 106, 0.65); background: rgba(212, 175, 106, 0.12); color: #fef3c7; font-size: 12.5px; display: flex; flex-direction: column; gap: 8px; }
-
-    .users-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); }
-    .users-summary { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .badge-pill { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(30, 41, 59, 0.75); color: #e2e8f0; }
-    .badge-pill.pos { border-color: rgba(148, 163, 184, 0.35); color: #cbd5e1; background: rgba(51, 65, 85, 0.65); }
-    .badge-pill.role-admin { border-color: rgba(212, 175, 106, 0.55); color: #f6e7c6; background: rgba(120, 53, 15, 0.35); }
-    .badge-pill.role-user { border-color: rgba(96, 165, 250, 0.45); color: #bfdbfe; background: rgba(30, 58, 138, 0.35); }
-    .badge-pill.active { border-color: rgba(34, 197, 94, 0.55); color: #86efac; background: rgba(20, 83, 45, 0.45); }
-    .badge-pill.disabled { border-color: rgba(248, 113, 113, 0.55); color: #fca5a5; background: rgba(127, 29, 29, 0.45); }
-
-    .users-layout { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 16px; flex: 1; min-height: 0; overflow: auto; }
-    .user-form-panel { display: flex; flex-direction: column; gap: 10px; background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(148, 163, 184, 0.22); padding: 16px; border-radius: 14px; overflow: auto; }
-    .user-form-title { font-size: 16px; font-weight: 700; color: #f8fafc; margin: 0; }
-    .preset-strip { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .preset-btn { padding: 4px 9px; border-radius: 7px; border: 1px solid rgba(148, 163, 184, 0.25); background: rgba(30, 41, 59, 0.8); color: #e2e8f0; font-size: 11px; font-weight: 600; cursor: pointer; }
-    .preset-btn:hover:not(:disabled) { border-color: rgba(212, 175, 106, 0.65); color: #f6e7c6; }
-    .preset-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .field-group { display: flex; flex-direction: column; gap: 4px; }
-    .field-label { font-size: 11.5px; font-weight: 600; color: #cbd5e1; }
-    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-    .perm-section { border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 11px; padding: 10px 12px; background: rgba(9, 16, 30, 0.55); display: flex; flex-direction: column; gap: 7px; }
-    .perm-section-title { font-size: 11px; font-weight: 700; color: #94a3b8; letter-spacing: 0.03em; }
-    .perm-checks { display: flex; flex-wrap: wrap; gap: 10px 14px; }
-    .perm-check { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #e2e8f0; cursor: pointer; }
-    .perm-check input[type="checkbox"] { accent-color: #3b82f6; width: 14px; height: 14px; margin: 0; }
-
-    .staff-panel { display: flex; flex-direction: column; background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 14px; padding: 16px; min-height: 0; overflow: hidden; }
-    .staff-panel-head { font-size: 15px; font-weight: 700; color: #f8fafc; margin-bottom: 10px; }
-    .users-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    .users-table th, .users-table td { border-bottom: 1px solid rgba(148, 163, 184, 0.14); padding: 11px 12px; text-align: left; vertical-align: middle; }
-    .users-table th { background: rgba(15, 23, 42, 0.9); color: #94a3b8; font-size: 11.5px; font-weight: 700; position: sticky; top: 0; z-index: 2; }
-    .users-table tr:hover td { background: rgba(30, 41, 59, 0.45); }
-    .user-cell { display: flex; align-items: center; gap: 10px; }
-    .avatar-circle { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; color: #e2e8f0; background: rgba(51, 65, 85, 0.9); border: 1px solid rgba(148, 163, 184, 0.3); flex-shrink: 0; }
-    .perm-tag { font-size: 11.5px; color: #cbd5e1; white-space: nowrap; }
-
     .viewer-wrap { flex: 1; overflow: auto; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(9, 16, 30, 0.72); }
     .viewer-table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .viewer-table th, .viewer-table td { border: 1px solid rgba(255,255,255,0.16); padding: 8px 11px; text-align: left; vertical-align: middle; white-space: pre-line; }
-    .viewer-table tr.banner-row td { background: rgba(212, 175, 106, 0.16); color: #f6e7c6; font-weight: 700; text-align: center; }
-    .viewer-table tr.header-row td { background: #0d2b57; color: var(--gold); font-weight: 700; }
-    .viewer-table td.copyable { cursor: pointer; }
-    .viewer-table td.copyable:hover { background: rgba(255,255,255,0.08); }
     .app-frame { flex: 1; width: 100%; height: 100%; border: none; border-radius: 8px; background: #ffffff; }
     .toast { position: fixed; bottom: 124px; right: 18px; background: #091731; color: #f6e7c6; border: 1px solid var(--gold); padding: 9px 14px; border-radius: 10px; font-size: 12px; z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
     .toast.show { opacity: 1; }
-
     @media (max-width: 1020px) {
       .auth-split { grid-template-columns: 1fr; }
-      .auth-hero { padding: 24px 22px; }
-      .auth-card { padding: 26px 22px; }
       .desktop-grid { grid-template-columns: 1fr; }
       .tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .users-layout { grid-template-columns: 1fr; }
-      .modal-card.wide { width: 98vw; height: 94vh; }
-      .search-pill { width: min(220px, 50vw); }
     }
   </style>
 </head>
@@ -296,9 +168,7 @@
           <div class="auth-hero-kicker">Jawakara Islands Maldives</div>
           <h2 class="auth-hero-title">WELCOME BACK</h2>
           <div class="auth-hero-bar"></div>
-          <p class="auth-hero-copy">
-            Front Office &amp; Reception workspace for JAWA News, VIP remarks, villa movements, extensions, SOPs, and daily guest apps.
-          </p>
+          <p class="auth-hero-copy">Front Office &amp; Reception workspace for JAWA News, VIP remarks, villa movements, extensions, SOPs, and daily guest apps.</p>
         </div>
         <div class="auth-hero-foot">Lhaviyani Atoll · Reception OS</div>
       </div>
@@ -312,7 +182,10 @@
         <input id="gateUser" type="text" placeholder="Enter username" autocomplete="username" autofocus required />
         <label class="auth-field-label" for="gatePass">Password</label>
         <input id="gatePass" type="password" placeholder="Enter password" autocomplete="current-password" required />
-        <button type="submit" class="btn auth-submit">Sign In</button>
+        <div class="auth-actions">
+          <button type="submit" id="gateSubmitBtn" class="btn auth-submit">Sign In</button>
+          <button type="button" id="gateDiagBtn" class="btn auth-diag" onclick="runApiDiagnostic()">Test API</button>
+        </div>
         <div id="gateStatus" class="log-box auth-status"></div>
       </form>
     </div>
@@ -327,12 +200,11 @@
       <div class="top-right">
         <div class="chip clock-wide" id="datePill">--</div>
         <div class="chip clock-wide" id="timePill">--:--:--</div>
-        <button type="button" class="chip weather-wide" id="weatherPill" title="Click to refresh Lhaviyani Atoll weather" onclick="loadLiveWeather(true)">🌤 Lhaviyani Atoll · --°C</button>
+        <button type="button" class="chip weather-wide" id="weatherPill" onclick="loadLiveWeather(true)">🌤 Lhaviyani Atoll · --°C</button>
         <div class="chip" id="idlePill">10:00</div>
         <div class="chip online" id="userPill">Online</div>
         <button type="button" class="btn" id="fullscreenBtn" onclick="togglePortalFullscreen()">Fullscreen</button>
         <button type="button" id="topAlertBtn" class="btn hidden" onclick="openAnnouncementModal()">Live Alert</button>
-        <button type="button" id="topUsersBtn" class="btn hidden" onclick="openUsersModal()">Users</button>
         <button type="button" class="btn" onclick="signOut('manual')">Sign Out</button>
       </div>
     </header>
@@ -341,61 +213,23 @@
       <section class="greeting-wrap">
         <div class="greeting-kicker">Welcome Back • Jawakara Islands Maldives</div>
         <h1 class="greeting-title" id="greetingTitle">Good evening, Team.</h1>
-        <div class="greeting-sub" id="greetingSub">Launch from a tile or the dock below</div>
+        <div class="greeting-sub">Launch from a tile or the dock below</div>
       </section>
 
       <section class="desktop-grid">
         <div class="tiles-grid" id="tilesGrid">
-          <button type="button" class="tile app-tile" data-search="eleanor guest management" onclick="openTool('eleanor')">
-            <div class="tile-icon">e</div>
-            <div class="tile-name">Eleanor</div>
-            <div class="tile-meta">Guest Management</div>
-          </button>
-          <button type="button" class="tile app-tile" data-search="jflow workflow" onclick="openTool('jflow')">
-            <div class="tile-icon">J</div>
-            <div class="tile-name">JFlow</div>
-            <div class="tile-meta">Workflow App</div>
-          </button>
-          <button type="button" class="tile app-tile" data-search="message drafter compose" onclick="openTool('msgdrafter')">
-            <div class="tile-icon">✉</div>
-            <div class="tile-name">Message Drafter</div>
-            <div class="tile-meta">Compose Messages</div>
-          </button>
-          <button type="button" class="tile app-tile" data-search="call log update" onclick="openTool('calllog')">
-            <div class="tile-icon">☎</div>
-            <div class="tile-name">Call Log Update</div>
-            <div class="tile-meta">Update Call Logs</div>
-          </button>
-
-          <button type="button" class="tile" data-search="extensions directory property phone" onclick="openTool('extensions')">
-            <div class="tile-icon">#</div>
-            <div class="tile-name">Extensions</div>
-            <div class="tile-meta">By Property</div>
-          </button>
-          <button type="button" class="tile" data-search="documents quick files factsheets meal plans all inclusive daily ops" onclick="openDocLibrary('info')">
-            <div class="tile-icon">📄</div>
-            <div class="tile-name">Documents</div>
-            <div class="tile-meta">Daily Ops &amp; Plans</div>
-          </button>
-          <button type="button" class="tile" data-search="fo sops guides pdf" onclick="openDocLibrary('sop')">
-            <div class="tile-icon">📘</div>
-            <div class="tile-name">FO SOPs</div>
-            <div class="tile-meta">SOP PDFs Only</div>
-          </button>
-          <button type="button" class="tile upload-tile" id="tileUpload" data-search="upload files import xlsx pdf" onclick="openUploadModal('info')">
-            <div class="tile-icon">⬆</div>
-            <div class="tile-name">Upload Files</div>
-            <div class="tile-meta">Choose Folder</div>
-          </button>
-          <button type="button" class="tile" data-search="resort hours timings restaurant dining spa" onclick="openResortHoursModal()">
-            <div class="tile-icon">🕒</div>
-            <div class="tile-name">Resort Hours</div>
-            <div class="tile-meta">Dining &amp; Timings</div>
-          </button>
+          <button type="button" class="tile app-tile" data-search="eleanor" onclick="openTool('eleanor')"><div class="tile-icon">e</div><div class="tile-name">Eleanor</div><div class="tile-meta">Guest Management</div></button>
+          <button type="button" class="tile app-tile" data-search="jflow" onclick="openTool('jflow')"><div class="tile-icon">J</div><div class="tile-name">JFlow</div><div class="tile-meta">Workflow App</div></button>
+          <button type="button" class="tile app-tile" data-search="message drafter" onclick="openTool('msgdrafter')"><div class="tile-icon">✉</div><div class="tile-name">Message Drafter</div><div class="tile-meta">Compose Messages</div></button>
+          <button type="button" class="tile app-tile" data-search="call log" onclick="openTool('calllog')"><div class="tile-icon">☎</div><div class="tile-name">Call Log Update</div><div class="tile-meta">Update Call Logs</div></button>
+          <button type="button" class="tile" data-search="extensions" onclick="openTool('extensions')"><div class="tile-icon">#</div><div class="tile-name">Extensions</div><div class="tile-meta">By Property</div></button>
+          <button type="button" class="tile" data-search="documents" onclick="openDocLibrary('info')"><div class="tile-icon">📄</div><div class="tile-name">Documents</div><div class="tile-meta">Daily Ops &amp; Plans</div></button>
+          <button type="button" class="tile" data-search="sops" onclick="openDocLibrary('sop')"><div class="tile-icon">📘</div><div class="tile-name">FO SOPs</div><div class="tile-meta">SOP PDFs Only</div></button>
+          <button type="button" class="tile" data-search="resort hours" onclick="openResortHoursModal()"><div class="tile-icon">🕒</div><div class="tile-name">Resort Hours</div><div class="tile-meta">Dining &amp; Timings</div></button>
         </div>
 
         <aside class="widgets-col">
-          <div class="widget-card" id="jawaNewsSection">
+          <div class="widget-card">
             <div class="widget-head">
               <span>JAWA News • DAILYINFO</span>
               <button type="button" id="btnUploadJawa" class="btn" style="padding:4px 9px;font-size:11px;" onclick="triggerJawaUpload()">Upload</button>
@@ -403,28 +237,11 @@
             </div>
             <div id="jawaMeta" class="jawa-meta">No JAWA News uploaded yet.</div>
             <div class="kpi-mini-grid">
-              <div class="kpi-mini clickable" onclick="openMovementChecklist('arr')">
-                <div class="num" id="kpiArrivals">0</div>
-                <div class="lbl">Arrival Villas</div>
-                <div class="sub-kpi vip-link" id="kpiVipArr" onclick="event.stopPropagation(); openVipModal('arr')">VIP: 0</div>
-              </div>
-              <div class="kpi-mini clickable" onclick="openMovementChecklist('dep')">
-                <div class="num" id="kpiDepartures">0</div>
-                <div class="lbl">Departure Villas</div>
-                <div class="sub-kpi vip-link" id="kpiVipDep" onclick="event.stopPropagation(); openVipModal('dep')">VIP: 0</div>
-              </div>
-              <div class="kpi-mini">
-                <div class="num" id="kpiMoves">0</div>
-                <div class="lbl">Villa Moves</div>
-                <div class="sub-kpi" id="kpiVipMove">VIP: 0</div>
-              </div>
-              <div class="kpi-mini" title="Sheet-wide remarks tally across DAILYINFO">
-                <div class="num" id="kpiRemarksTotal">0</div>
-                <div class="lbl">Sheet Remarks</div>
-                <div class="sub-kpi" id="kpiRemarksTags">Rep 0 · CCR 0 · Own 0</div>
-              </div>
+              <div class="kpi-mini clickable" onclick="openMovementChecklist('arr')"><div class="num" id="kpiArrivals">0</div><div class="lbl">Arrival Villas</div><div class="sub-kpi vip-link" id="kpiVipArr" onclick="event.stopPropagation(); openVipModal('arr')">VIP: 0</div></div>
+              <div class="kpi-mini clickable" onclick="openMovementChecklist('dep')"><div class="num" id="kpiDepartures">0</div><div class="lbl">Departure Villas</div><div class="sub-kpi vip-link" id="kpiVipDep" onclick="event.stopPropagation(); openVipModal('dep')">VIP: 0</div></div>
+              <div class="kpi-mini"><div class="num" id="kpiMoves">0</div><div class="lbl">Villa Moves</div><div class="sub-kpi" id="kpiVipMove">VIP: 0</div></div>
+              <div class="kpi-mini"><div class="num" id="kpiRemarksTotal">0</div><div class="lbl">Sheet Remarks</div><div class="sub-kpi" id="kpiRemarksTags">Rep 0 · CCR 0 · Own 0</div></div>
             </div>
-            <div id="jawaRemarksBreakdown" class="jawa-meta" style="margin-bottom:10px;"></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn gold" style="flex:1;justify-content:center;" onclick="openOriginalJawaExcel()">View Original Excel</button>
               <a id="jawaDownloadLink" class="btn hidden" download>Download</a>
@@ -440,233 +257,29 @@
     </main>
 
     <div class="bottom-stack">
-      <div id="liveBanner" class="hours-ticker hidden" title="Live Front Office Announcement (hover to pause)" onclick="if(currentUser?.role==='Admin')openAnnouncementModal()">
+      <div id="liveBanner" class="hours-ticker hidden" onclick="if(currentUser?.role==='Admin')openAnnouncementModal()">
         <div class="ticker-badge" id="tickerBadge"><span class="ticker-dot"></span>LIVE ALERT</div>
         <div class="ticker-clock" id="tickerClock">--:-- MVT</div>
-        <div class="ticker-track-wrap">
-          <div class="ticker-track" id="tickerTrack"></div>
-        </div>
+        <div class="ticker-track-wrap"><div class="ticker-track" id="tickerTrack"></div></div>
       </div>
 
-      <div class="dock" id="macDock" role="toolbar" aria-label="Application Dock">
+      <div class="dock" id="macDock" role="toolbar">
         <button type="button" class="dock-btn" data-tooltip="Eleanor" onclick="openTool('eleanor')">e</button>
         <button type="button" class="dock-btn" data-tooltip="JFlow" onclick="openTool('jflow')">J</button>
         <button type="button" class="dock-btn" data-tooltip="Message Drafter" onclick="openTool('msgdrafter')">✉</button>
         <button type="button" class="dock-btn" data-tooltip="Call Log Update" onclick="openTool('calllog')">☎</button>
         <button type="button" class="dock-btn" data-tooltip="Extensions" onclick="openTool('extensions')">#</button>
-        <button type="button" class="dock-btn" data-tooltip="Documents (Daily Ops)" onclick="openDocLibrary('info')">📄</button>
-        <button type="button" class="dock-btn" data-tooltip="FO SOPs (SOPs Only)" onclick="openDocLibrary('sop')">📘</button>
+        <button type="button" class="dock-btn" data-tooltip="Documents" onclick="openDocLibrary('info')">📄</button>
+        <button type="button" class="dock-btn" data-tooltip="FO SOPs" onclick="openDocLibrary('sop')">📘</button>
         <button type="button" class="dock-btn" data-tooltip="Resort Hours" onclick="openResortHoursModal()">🕒</button>
         <button type="button" class="dock-btn" data-tooltip="Original JAWA Excel" onclick="openOriginalJawaExcel()">📊</button>
-        <button type="button" class="dock-btn" id="dockUploadBtn" data-tooltip="Upload Files" onclick="openUploadModal('info')">⬆</button>
         <div id="dockMinimizedWrap" style="display:flex;align-items:flex-end;gap:6px;"></div>
       </div>
     </div>
   </div>
 
-  <div id="alertModal" class="modal-backdrop">
-    <div class="modal-card">
-      <h3 style="margin:0;">Live Announcements (Admin)</h3>
-      <div class="jawa-meta" style="margin:0;">Hidden automatically when empty. Add one or more updates, double-check below, then publish live.</div>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input id="alertText" type="text" maxlength="280" placeholder="e.g. VIP arrival on the way / Owner is on flight 112" style="flex:1;min-width:240px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addDraftAnnouncement();}" />
-        <select id="alertSeverity">
-          <option value="alert">Urgent Alert (Red)</option>
-          <option value="vip">VIP / Ops (Gold)</option>
-          <option value="info">Info (Blue)</option>
-        </select>
-        <button type="button" class="btn" onclick="addDraftAnnouncement()">+ Add</button>
-      </div>
-
-      <div id="draftList" class="draft-list"></div>
-
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <label style="font-size:12px;color:var(--muted);">Duration:</label>
-        <select id="alertDuration" style="flex:1;">
-          <option value="0">Full day / No timer (until cleared)</option>
-          <option value="60">Auto-clear: 1 hour</option>
-          <option value="240">Auto-clear: 4 hours</option>
-          <option value="720">Auto-clear: 12 hours</option>
-        </select>
-      </div>
-
-      <div id="confirmBox" class="confirm-box hidden">
-        <strong>Double-check before sending live:</strong>
-        <div id="confirmSummary"></div>
-        <div style="display:flex;gap:8px;justify-content:flex-end;">
-          <button type="button" class="btn" onclick="cancelConfirmPublish()">Edit</button>
-          <button type="button" class="btn gold" onclick="confirmPublishAnnouncements()">Confirm &amp; Send Live</button>
-        </div>
-      </div>
-
-      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
-        <button type="button" class="btn" onclick="clearAnnouncementRemote()">Clear All Live</button>
-        <button type="button" class="btn" onclick="closeModal('alertModal')">Close</button>
-        <button type="button" class="btn gold" onclick="requestConfirmPublish()">Review &amp; Publish</button>
-      </div>
-      <div id="alertStatus" class="log-box"></div>
-    </div>
-  </div>
-
-  <div id="uploadModal" class="modal-backdrop">
-    <div class="modal-card">
-      <h3 style="margin:0;">Upload Portal Files</h3>
-      <label for="uploadTarget" style="font-size:12px;color:var(--muted);">Destination Folder</label>
-      <select id="uploadTarget" onchange="syncUploadAccept()">
-        <option value="info">Documents — Day-to-Day Ops (Factsheets, Meal Plans, Maps, Letters)</option>
-        <option value="sop">FO SOP Library — SOP PDFs Only</option>
-        <option value="extensions">Extensions Workbook (All sheets → App Storage)</option>
-      </select>
-      <div id="uploadFolderHint" class="jawa-meta" style="margin:0;"></div>
-      <input id="portalFileInput" type="file" multiple accept=".pdf,application/pdf" />
-      <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button type="button" class="btn" onclick="closeModal('uploadModal')">Close</button>
-        <button type="button" class="btn gold" onclick="submitPortalUploads()">Upload All</button>
-      </div>
-      <div id="portalUploadLog" class="log-box"></div>
-    </div>
-  </div>
-
-  <div id="usersModal" class="modal-backdrop">
-    <div class="modal-card wide">
-      <div class="users-header">
-        <div class="users-summary">
-          <h3 style="margin:0;font-size:18px;">Users &amp; Access Controls (Admin)</h3>
-          <span class="badge-pill" id="usersCountTotal">0 Total Users</span>
-          <span class="badge-pill active" id="usersCountActive">0 Active</span>
-          <span class="badge-pill disabled" id="usersCountDisabled">0 Disabled</span>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <input id="userSearchInput" type="search" placeholder="Search user, name, or position..." oninput="renderUsersTable()" style="width:240px;" />
-          <select id="userStatusFilter" onchange="renderUsersTable()">
-            <option value="all">All Statuses</option>
-            <option value="active">Active</option>
-            <option value="disabled">Disabled</option>
-          </select>
-          <button type="button" class="btn" onclick="closeModal('usersModal')">Close</button>
-        </div>
-      </div>
-
-      <div class="users-layout">
-        <form class="user-form-panel" onsubmit="submitUserForm(event)">
-          <h4 class="user-form-title" id="userFormHeading">Create / Edit User</h4>
-
-          <div class="preset-strip">
-            <button type="button" class="preset-btn" onclick="applyPositionPreset('GRO')">GRO</button>
-            <button type="button" class="preset-btn" onclick="applyPositionPreset('Receptionist')">Receptionist</button>
-            <button type="button" class="preset-btn" onclick="applyPositionPreset('AFOM')">AFOM</button>
-            <button type="button" class="preset-btn" onclick="applyPositionPreset('FOSUPV')">FOSUPV</button>
-            <button type="button" class="preset-btn" onclick="applyPositionPreset('FOC')">FOC</button>
-            <button type="button" class="preset-btn" onclick="applyPositionPreset('GSSUPV')">GSSUPV</button>
-            <button type="button" class="preset-btn" id="presetFomBtn" onclick="applyPositionPreset('FOM')">FOM</button>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="uUsername">Username</label>
-            <input id="uUsername" type="text" placeholder="username (e.g. ali.fo)" required />
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="uFullName">Full Name</label>
-            <input id="uFullName" type="text" placeholder="Full Name" required />
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="uPassword">Password</label>
-            <input id="uPassword" type="password" placeholder="Password (min 6; blank to keep)" />
-          </div>
-
-          <div class="field-row-2">
-            <div class="field-group">
-              <label class="field-label" for="uPosition">Position</label>
-              <select id="uPosition" onchange="syncPositionRole()">
-                <option value="GRO">GRO</option>
-                <option value="Receptionist">Receptionist</option>
-                <option value="AFOM">AFOM</option>
-                <option value="FOM">FOM (Admin only)</option>
-                <option value="FOSUPV">FOSUPV</option>
-                <option value="FOC">FOC</option>
-                <option value="GSSUPV">GSSUPV</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="uActive">Status</label>
-              <select id="uActive">
-                <option value="true">● Active</option>
-                <option value="false">● Disabled</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="uRole">Role</label>
-            <select id="uRole" onchange="syncRolePerms()">
-              <option value="User">User</option>
-              <option value="Admin">Admin</option>
-            </select>
-          </div>
-
-          <div class="perm-section">
-            <div class="perm-section-title">Granular Access Permissions</div>
-
-            <div class="perm-section">
-              <div class="perm-section-title">Workspace Views</div>
-              <div class="perm-checks">
-                <label class="perm-check"><input id="pViewExt" type="checkbox" checked /> Extensions Directory</label>
-                <label class="perm-check"><input id="pViewDocs" type="checkbox" checked /> Documents &amp; FO SOPs</label>
-              </div>
-            </div>
-
-            <div class="perm-section">
-              <div class="perm-section-title">Uploads &amp; Management</div>
-              <div class="perm-checks">
-                <label class="perm-check"><input id="pUploadJawa" type="checkbox" checked /> JAWA News Upload</label>
-                <label class="perm-check"><input id="pUploadDocs" type="checkbox" /> PDF/Docs Upload</label>
-                <label class="perm-check"><input id="pUploadExt" type="checkbox" /> Extensions Import</label>
-              </div>
-            </div>
-
-            <div class="perm-section">
-              <div class="perm-section-title">Portal Apps</div>
-              <div class="perm-checks">
-                <label class="perm-check"><input id="pUseApps" type="checkbox" checked /> Eleanor, JFlow, Msg Drafter, Call Log</label>
-              </div>
-            </div>
-          </div>
-
-          <div style="display:flex;gap:8px;margin-top:2px;">
-            <button type="submit" class="btn gold" style="flex:1;justify-content:center;">Save User Account</button>
-            <button type="button" class="btn" onclick="resetUserForm()">Clear Form</button>
-          </div>
-          <div id="userFormStatus" class="log-box"></div>
-        </form>
-
-        <div class="staff-panel">
-          <div class="staff-panel-head">Staff Directory</div>
-          <div class="viewer-wrap">
-            <table class="users-table">
-              <thead>
-                <tr>
-                  <th>User</th>
-                  <th>Position</th>
-                  <th>Role</th>
-                  <th>Status</th>
-                  <th>App Access</th>
-                  <th>Permissions</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="usersTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div id="viewerModal" class="modal-backdrop app-mode">
-    <div id="viewerCard" class="modal-card fullscreen-app">
+    <div class="modal-card fullscreen-app">
       <div class="win-bar">
         <h3 id="viewerTitle" style="margin:0;font-size:15px;">Viewer</h3>
         <div id="viewerActions" style="display:flex;gap:8px;align-items:center;">
@@ -686,310 +299,154 @@
     const APPS = {
       eleanor: { label: 'Eleanor', url: 'https://app.eleanorapp.com/dashboard', mode: 'external' },
       jflow: { label: 'JFlow', url: 'https://jflow.jawakara.com/', mode: 'external' },
-      msgdrafter: {
-        label: 'Message Drafter',
-        url: 'https://script.google.com/macros/s/AKfycbx5XMzaQQDn5UiLp8q7bF7Rp188ZdMI3AYiwZwSRXy7j_e8jS_zxXVb0wkmxaRPJk2z/exec',
-        mode: 'embedded'
-      },
-      calllog: {
-        label: 'Call Log Update',
-        url: 'https://script.google.com/macros/s/AKfycbxGblTg6JNULpf0bp8ziXhiwYd4gwTfALIjNFzR4dAy8GTnoAQK7MQVbbZF1GPqU5X-PQ/exec',
-        mode: 'embedded'
-      }
+      msgdrafter: { label: 'Message Drafter', url: 'https://script.google.com/macros/s/AKfycbx5XMzaQQDn5UiLp8q7bF7Rp188ZdMI3AYiwZwSRXy7j_e8jS_zxXVb0wkmxaRPJk2z/exec', mode: 'embedded' },
+      calllog: { label: 'Call Log Update', url: 'https://script.google.com/macros/s/AKfycbxGblTg6JNULpf0bp8ziXhiwYd4gwTfALIjNFzR4dAy8GTnoAQK7MQVbbZF1GPqU5X-PQ/exec', mode: 'embedded' }
     };
 
-    const RESORT_TIMINGS_NOTE = 'All timings are in Island Time (1 hour ahead of local time). Buffet theme nights: Sun Maldivian · Mon Asian · Wed Mediterranean · Fri Seafood.';
-
     const RESORT_TIMINGS = [
-      { category: 'Buffet', area: 'Aila (Main Buffet)', island: 'Mabin · Villas 101–123 & 224–308', hours: 'Breakfast 07:30–10:30 · Lunch 13:00–14:30 · Dinner 19:00–21:30' },
-      { category: 'Buffet', area: 'Saima (Main Buffet)', island: 'Mabin · Villas 123–223 (verify 123 overlap)', hours: 'Breakfast 07:30–10:30 · Lunch 13:00–14:30 · Dinner 19:00–21:30' },
-      { category: 'Buffet', area: 'Vela (Main Buffet)', island: 'Dheru guests only', hours: 'Breakfast 07:30–10:30 · Lunch 13:00–14:30 · Dinner 19:00–21:30' },
-      { category: 'À La Carte', area: 'Molo (Italian & Mediterranean)', island: 'Reservation required', hours: 'Lunch 12:30–14:30 · Dinner 19:00–21:30' },
-      { category: 'À La Carte', area: 'Umi (Japanese & Asian Fusion)', island: 'Reservation required', hours: 'Lunch 12:30–14:30 · Dinner 19:00–21:30' },
-      { category: 'À La Carte', area: 'Hideout (Fast Food & Vegan)', island: 'Reservation required', hours: 'Lunch 12:30–14:30 · Dinner 19:00–21:00' },
-      { category: 'Bars', area: 'Bonthi, Nika & Thila', island: 'Both Islands', hours: '08:00–00:00 · Snacks 10:00–12:00 & 15:00–19:00' },
-      { category: 'Bars', area: 'Room Service', island: 'Not in package', hours: '07:30–22:00' },
-      { category: 'Facilities', area: 'Gym', island: 'Both Islands', hours: '06:30–19:00' },
-      { category: 'Facilities', area: 'Dive Center', island: 'Both Islands', hours: '09:00–12:00 · 14:00–18:00' },
-      { category: 'Facilities', area: 'Kids Club', island: 'Both Islands', hours: '09:00–19:00' },
-      { category: 'Facilities', area: 'Golf Club', island: 'Both Islands', hours: '09:00–19:00' },
-      { category: 'Facilities', area: 'Water Sports', island: 'Both Islands', hours: '09:00–18:00' },
-      { category: 'Facilities', area: 'Sulha Spa', island: 'Both Islands', hours: '09:00–20:00' },
-      { category: 'Facilities', area: 'Boutique Shops', island: 'Both Islands', hours: '09:00–21:00' },
-      { category: 'Facilities', area: 'Pix Maldives', island: 'Both Islands', hours: '10:00–18:00' },
-      { category: 'Facilities', area: 'Clinic', island: 'Both Islands', hours: '09:00–12:00 · 15:00–17:00 · 19:00–20:00' }
+      { area: 'Aila (Main Buffet)', island: 'Mabin · Villas 101–123 & 224–308', hours: 'Breakfast 07:30–10:30 · Lunch 13:00–14:30 · Dinner 19:00–21:30' },
+      { area: 'Saima (Main Buffet)', island: 'Mabin · Villas 123–223', hours: 'Breakfast 07:30–10:30 · Lunch 13:00–14:30 · Dinner 19:00–21:30' },
+      { area: 'Vela (Main Buffet)', island: 'Dheru guests only', hours: 'Breakfast 07:30–10:30 · Lunch 13:00–14:30 · Dinner 19:00–21:30' },
+      { area: 'Molo / Umi / Hideout', island: 'Reservation required', hours: 'Lunch 12:30–14:30 · Dinner 19:00–21:30' },
+      { area: 'Sulha Spa & Gym', island: 'Both Islands', hours: 'Gym 06:30–19:00 · Spa 09:00–20:00' }
     ];
 
-    const WEATHER_COORDS = { lat: 5.52, lon: 73.47, label: 'Lhaviyani Atoll' };
     const IDLE_LIMIT_MS = 10 * 60 * 1000;
-    let sessionToken = '';
-    let currentUser = null;
-    let lastActivityAt = Date.now();
-    let lastWeatherFetch = 0;
-    let activeWindow = { id: '', title: '', html: '', extraActionsHtml: '', isApp: true };
-    let minimizedWindows = [];
-    let usersCache = [];
-    let extCache = { properties: [], currentTab: '', rows: [], merges: [] };
-    let docCache = { sop: [], info: [] };
-    let activeDocCategory = 'sop';
-    let activeTimingCat = 'All';
-    let jawaLatest = null;
-    let liveAnnouncement = { active: false, items: [] };
-    let draftAnnouncements = [];
-    let announcementTimer = null;
+    let sessionToken = '', currentUser = null, lastActivityAt = Date.now(), lastWeatherFetch = 0;
+    let activeWindow = { title: '', html: '', extraActionsHtml: '' }, minimizedWindows = [];
+    let jawaLatest = null, liveAnnouncement = { active: false, items: [] }, announcementTimer = null;
+
+    function explainFetchError(err) {
+      const msg = err?.message || String(err || 'Unknown error');
+      if (/failed to fetch/i.test(msg)) {
+        return 'Failed to fetch from Apps Script. Check: (1) doPost(e) is saved & deployed as a New version, (2) Who has access is Anyone, (3) VPN/ad-blocker/DNS is not blocking script.google.com.';
+      }
+      return msg;
+    }
 
     async function apiCall(action, ...args) {
-      if (!API_URL || API_URL.includes('YOUR_DEPLOYMENT_ID')) {
-        throw new Error('Set API_URL to your deployed Apps Script Web App /exec URL.');
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          mode: 'cors',
+          redirect: 'follow',
+          signal: controller.signal,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, args })
+        });
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch {
+          throw new Error(`Apps Script returned non-JSON (HTTP ${res.status}). Check doPost(e) or auth wall.`);
+        }
+        if (!res.ok || !data.ok) throw new Error(data.error || `Request failed (${res.status})`);
+        return data.result;
+      } catch (err) {
+        if (err?.name === 'AbortError') throw new Error('Request timed out after 20s.');
+        throw new Error(explainFetchError(err));
+      } finally {
+        clearTimeout(timer);
       }
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, args })
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || `Request failed (${res.status})`);
-      }
-      return data.result;
     }
 
-    function callGas(fnName, ...args) {
-      return apiCall(fnName, ...args);
+    async function runApiDiagnostic() {
+      const statusEl = document.getElementById('gateStatus');
+      statusEl.className = 'log-box auth-status';
+      statusEl.textContent = 'Testing reachability to Apps Script...';
+      try {
+        const res = await fetch(API_URL, { method: 'GET', redirect: 'follow' });
+        const text = await res.text();
+        const looksLikeGoogleLogin = /accounts\.google\.com|ServiceLogin/i.test(text);
+        if (looksLikeGoogleLogin) {
+          statusEl.textContent = 'Endpoint requires Google sign-in. Set "Who has access" to Anyone and redeploy.';
+          return;
+        }
+        statusEl.className = 'log-box auth-status ok';
+        statusEl.textContent = `Endpoint reachable (HTTP ${res.status}). If Sign In still fails, verify doPost(e) in Code.gs.`;
+      } catch (err) {
+        statusEl.textContent = explainFetchError(err);
+      }
     }
 
-    function initMacDockMagnification() {
-      const dock = document.getElementById('macDock');
-      if (!dock) return;
-      const clearClasses = () => {
-        dock.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('dock-hover', 'dock-near'));
-      };
-      dock.addEventListener('mouseover', e => {
-        const btn = e.target.closest('.dock-btn');
-        if (!btn) return;
-        const btns = Array.from(dock.querySelectorAll('.dock-btn'));
-        const idx = btns.indexOf(btn);
-        clearClasses();
-        btn.classList.add('dock-hover');
-        if (idx > 0) btns[idx - 1].classList.add('dock-near');
-        if (idx < btns.length - 1) btns[idx + 1].classList.add('dock-near');
-      });
-      dock.addEventListener('mouseleave', clearClasses);
+    async function submitGateLogin(event) {
+      if (event) event.preventDefault();
+      const u = document.getElementById('gateUser').value;
+      const p = document.getElementById('gatePass').value;
+      const statusEl = document.getElementById('gateStatus');
+      const btn = document.getElementById('gateSubmitBtn');
+      statusEl.className = 'log-box auth-status';
+      statusEl.textContent = 'Signing in...';
+      btn.disabled = true;
+      try {
+        const res = await apiCall('loginUser', u, p);
+        if (!res || !res.success) { statusEl.textContent = res?.message || 'Sign in failed.'; return; }
+        sessionToken = res.token;
+        statusEl.textContent = '';
+        document.getElementById('gatePass').value = '';
+        applySessionUI(res.user);
+      } catch (err) {
+        statusEl.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
     }
 
-    function renderLiveBanner(now) {
-      const banner = document.getElementById('liveBanner');
-      const badge = document.getElementById('tickerBadge');
-      const clock = document.getElementById('tickerClock');
-      const track = document.getElementById('tickerTrack');
-      if (!banner || !badge || !clock || !track) return;
-
-      const items = Array.isArray(liveAnnouncement?.items) ? liveAnnouncement.items.filter(x => x && String(x.message || '').trim()) : [];
-      if (!liveAnnouncement?.active || !items.length) {
-        banner.classList.add('hidden');
-        track.dataset.sig = '';
-        track.innerHTML = '';
-        return;
+    function sendLogoutBeacon() {
+      if (!sessionToken) return;
+      const payload = JSON.stringify({ action: 'logoutSession', args: [sessionToken] });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(API_URL, new Blob([payload], { type: 'text/plain;charset=utf-8' }));
+      } else {
+        fetch(API_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload }).catch(() => {});
       }
+    }
 
-      banner.classList.remove('hidden', 'vip', 'info');
-      badge.classList.remove('vip', 'info');
-      const topSev = items[0].severity || 'alert';
-      if (topSev === 'vip') { banner.classList.add('vip'); badge.classList.add('vip'); }
-      else if (topSev === 'info') { banner.classList.add('info'); badge.classList.add('info'); }
-      const label = topSev === 'vip' ? 'VIP LIVE' : (topSev === 'info' ? 'OPS LIVE' : 'LIVE ALERT');
-      badge.innerHTML = `<span class="ticker-dot"></span>${label}`;
-      clock.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }) + ' MVT';
+    function signOut(reason) {
+      sendLogoutBeacon();
+      clearInterval(announcementTimer);
+      sessionToken = ''; currentUser = null; minimizedWindows = [];
+      renderMinimizedDock();
+      closeModal('viewerModal');
+      document.getElementById('portalApp').classList.add('hidden');
+      document.getElementById('authGate').classList.remove('hidden');
+      document.getElementById('gateStatus').className = 'log-box auth-status';
+      document.getElementById('gateStatus').textContent = reason === 'timeout' ? 'Signed out after 10 minutes of inactivity.' : '';
+    }
 
-      const parts = items.map(it => {
-        const tag = (it.severity === 'vip' ? 'VIP' : (it.severity === 'info' ? 'INFO' : 'ALERT'));
-        const by = it.updatedBy ? ` · ${it.updatedBy}` : '';
-        return `<span><strong>[${tag}]</strong> ${escapeHtml(it.message)}${escapeHtml(by)}</span><span class="ticker-sep">◆</span>`;
-      }).join('');
-
-      if (track.dataset.sig !== parts) {
-        track.dataset.sig = parts;
-        track.innerHTML = items.length > 1 ? (parts + parts) : parts;
-      }
+    function applySessionUI(user) {
+      currentUser = user;
+      lastActivityAt = Date.now();
+      document.getElementById('authGate').classList.add('hidden');
+      document.getElementById('portalApp').classList.remove('hidden');
+      document.getElementById('userPill').textContent = `${user.fullName} (${user.role})`;
+      document.getElementById('topAlertBtn').classList.toggle('hidden', user.role !== 'Admin');
+      tickClock();
+      loadLatestJawaNews();
+      pollLiveAnnouncement();
+      clearInterval(announcementTimer);
+      announcementTimer = setInterval(pollLiveAnnouncement, 30000);
     }
 
     async function pollLiveAnnouncement() {
       if (!sessionToken) return;
       try {
         const rec = await apiCall('getLiveAnnouncement', sessionToken);
-        liveAnnouncement = rec && rec.active && Array.isArray(rec.items) && rec.items.length ? rec : { active: false, items: [] };
+        liveAnnouncement = rec && rec.active && Array.isArray(rec.items) ? rec : { active: false, items: [] };
         renderLiveBanner(new Date());
-      } catch (e) {}
+      } catch {}
     }
 
-    function openAnnouncementModal() {
-      if (currentUser?.role !== 'Admin') return showToast('Admin access required.');
-      draftAnnouncements = (liveAnnouncement?.items || []).map(x => Object.assign({}, x));
-      document.getElementById('alertText').value = '';
-      document.getElementById('confirmBox').classList.add('hidden');
-      document.getElementById('alertStatus').textContent = draftAnnouncements.length
-        ? `${draftAnnouncements.length} live item(s) active.`
-        : 'No live announcement active. Banner is hidden for all users.';
-      renderDraftList();
-      openModal('alertModal');
+    function renderLiveBanner(now) {
+      const banner = document.getElementById('liveBanner');
+      const items = (liveAnnouncement?.items || []).filter(x => x && String(x.message || '').trim());
+      if (!liveAnnouncement?.active || !items.length) { banner.classList.add('hidden'); return; }
+      banner.classList.remove('hidden');
+      document.getElementById('tickerClock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }) + ' MVT';
+      document.getElementById('tickerTrack').innerHTML = items.map(it => `<span><strong>[${escapeHtml((it.severity || 'alert').toUpperCase())}]</strong> ${escapeHtml(it.message)}</span><span class="ticker-sep">◆</span>`).join('');
     }
 
-    function renderDraftList() {
-      const wrap = document.getElementById('draftList');
-      if (!wrap) return;
-      if (!draftAnnouncements.length) {
-        wrap.innerHTML = '<div class="jawa-meta" style="margin:0;">No items in queue yet. Type a message and click + Add.</div>';
-        return;
-      }
-      wrap.innerHTML = draftAnnouncements.map((it, idx) => `
-        <div class="draft-row">
-          <div>
-            <strong>[${escapeHtml((it.severity || 'alert').toUpperCase())}]</strong> ${escapeHtml(it.message)}
-          </div>
-          <button type="button" class="btn" style="padding:4px 8px;font-size:11px;" onclick="removeDraftAnnouncement(${idx})">Remove</button>
-        </div>
-      `).join('');
-    }
-
-    function addDraftAnnouncement() {
-      const inp = document.getElementById('alertText');
-      const sev = document.getElementById('alertSeverity').value;
-      const msg = String(inp.value || '').trim();
-      if (!msg) return showToast('Type a message first.');
-      draftAnnouncements.push({
-        id: 'draft_' + Date.now() + '_' + draftAnnouncements.length,
-        message: msg,
-        severity: sev,
-        updatedBy: currentUser?.fullName || currentUser?.username || 'Admin',
-        updatedAt: new Date().toISOString()
-      });
-      inp.value = '';
-      document.getElementById('confirmBox').classList.add('hidden');
-      renderDraftList();
-      inp.focus();
-    }
-
-    function removeDraftAnnouncement(idx) {
-      draftAnnouncements.splice(idx, 1);
-      document.getElementById('confirmBox').classList.add('hidden');
-      renderDraftList();
-    }
-
-    function requestConfirmPublish() {
-      const pendingInput = String(document.getElementById('alertText').value || '').trim();
-      const pendingSev = document.getElementById('alertSeverity').value;
-      if (pendingInput) {
-        draftAnnouncements.push({
-          id: 'draft_' + Date.now(),
-          message: pendingInput,
-          severity: pendingSev,
-          updatedBy: currentUser?.fullName || currentUser?.username || 'Admin',
-          updatedAt: new Date().toISOString()
-        });
-        document.getElementById('alertText').value = '';
-        renderDraftList();
-      }
-      if (!draftAnnouncements.length) {
-        document.getElementById('alertStatus').textContent = 'Add at least one message before publishing.';
-        return;
-      }
-      const durLabel = document.getElementById('alertDuration').selectedOptions[0]?.textContent || '';
-      document.getElementById('confirmSummary').innerHTML =
-        `<div><strong>${draftAnnouncements.length}</strong> message(s) · <em>${escapeHtml(durLabel)}</em></div>` +
-        draftAnnouncements.map(x => `<div>• [${escapeHtml((x.severity || 'alert').toUpperCase())}] ${escapeHtml(x.message)}</div>`).join('');
-      document.getElementById('confirmBox').classList.remove('hidden');
-    }
-
-    function cancelConfirmPublish() {
-      document.getElementById('confirmBox').classList.add('hidden');
-    }
-
-    async function confirmPublishAnnouncements() {
-      const minutes = Number(document.getElementById('alertDuration').value || 0);
-      const status = document.getElementById('alertStatus');
-      status.textContent = 'Publishing live...';
-      try {
-        liveAnnouncement = await apiCall('setLiveAnnouncements', sessionToken, { items: draftAnnouncements, minutes });
-        draftAnnouncements = (liveAnnouncement.items || []).map(x => Object.assign({}, x));
-        document.getElementById('confirmBox').classList.add('hidden');
-        renderDraftList();
-        renderLiveBanner(new Date());
-        status.textContent = '✓ Live for all signed-in users.';
-        showToast('Live announcement published');
-      } catch (err) {
-        status.textContent = '✕ ' + (err?.message || err);
-      }
-    }
-
-    async function clearAnnouncementRemote() {
-      const status = document.getElementById('alertStatus');
-      status.textContent = 'Clearing...';
-      try {
-        liveAnnouncement = await apiCall('clearLiveAnnouncement', sessionToken);
-        draftAnnouncements = [];
-        document.getElementById('confirmBox').classList.add('hidden');
-        renderDraftList();
-        renderLiveBanner(new Date());
-        status.textContent = '✓ Cleared. Banner is now hidden.';
-        showToast('Live alert cleared');
-      } catch (err) {
-        status.textContent = '✕ ' + (err?.message || err);
-      }
-    }
-
-    function clearStoredSessionArtifacts() { try { sessionStorage.clear(); } catch (e) {} }
-    function recordActivity() { if (!sessionToken) return; lastActivityAt = Date.now(); updateIdlePill(); }
-    function updateIdlePill() {
-      const el = document.getElementById('idlePill');
-      if (!el) return;
-      const remMs = Math.max(0, IDLE_LIMIT_MS - (Date.now() - lastActivityAt));
-      const totalSec = Math.ceil(remMs / 1000);
-      el.textContent = `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`;
-    }
-    function checkIdleTimeout() {
-      if (!sessionToken) return;
-      updateIdlePill();
-      if (Date.now() - lastActivityAt >= IDLE_LIMIT_MS) signOut('timeout');
-    }
-    function togglePortalFullscreen() {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
-      else document.exitFullscreen?.().catch(() => {});
-    }
-    function syncFullscreenButton() {
-      const btn = document.getElementById('fullscreenBtn');
-      if (btn) btn.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen';
-    }
-    function weatherCodeToIconLabel(code) {
-      const c = Number(code);
-      if (c === 0) return ['☀', 'Clear'];
-      if (c <= 2) return ['⛅', 'Partly Cloudy'];
-      if (c === 3) return ['☁', 'Overcast'];
-      if (c === 45 || c === 48) return ['🌫', 'Fog'];
-      if (c >= 51 && c <= 67) return ['🌦', 'Rain'];
-      if (c >= 71 && c <= 86) return ['🌨', 'Showers'];
-      if (c >= 95) return ['⛈', 'Thunderstorm'];
-      return ['🌤', 'Mild'];
-    }
-    async function loadLiveWeather(force) {
-      const pill = document.getElementById('weatherPill');
-      if (!pill) return;
-      const now = Date.now();
-      if (!force && lastWeatherFetch && (now - lastWeatherFetch) < 15 * 60 * 1000) return;
-      try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${WEATHER_COORDS.lat}&longitude=${WEATHER_COORDS.lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Indian%2FMaldives`;
-        const res = await fetch(url);
-        if (!res.ok) throw new Error('Weather fetch failed');
-        const data = await res.json();
-        const cur = data?.current;
-        if (!cur) return;
-        const temp = Math.round(Number(cur.temperature_2m));
-        const wind = Math.round(Number(cur.wind_speed_10m || 0));
-        const humidity = cur.relative_humidity_2m !== undefined ? ` · H ${Math.round(Number(cur.relative_humidity_2m))}%` : '';
-        const [icon, desc] = weatherCodeToIconLabel(cur.weather_code);
-        lastWeatherFetch = now;
-        pill.textContent = `${icon} ${WEATHER_COORDS.label} · ${temp}°C · ${desc} · ${wind} km/h${humidity}`;
-      } catch (e) {}
-    }
     function tickClock() {
       const now = new Date();
       document.getElementById('datePill').textContent = now.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -999,918 +456,49 @@
       document.getElementById('greetingTitle').textContent = `${greet}, ${currentUser?.fullName || 'Team'}.`;
       renderLiveBanner(now);
     }
+
+    async function loadLiveWeather(force) {
+      const pill = document.getElementById('weatherPill');
+      const now = Date.now();
+      if (!force && lastWeatherFetch && (now - lastWeatherFetch) < 15 * 60 * 1000) return;
+      try {
+        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=5.52&longitude=73.47&current=temperature_2m,wind_speed_10m&timezone=Indian%2FMaldives');
+        const data = await res.json();
+        const cur = data?.current;
+        if (!cur) return;
+        lastWeatherFetch = now;
+        pill.textContent = `🌤 Lhaviyani Atoll · ${Math.round(cur.temperature_2m)}°C · ${Math.round(cur.wind_speed_10m)} km/h`;
+      } catch {}
+    }
+
     function filterTiles(query) {
       const q = String(query || '').trim().toLowerCase();
       document.querySelectorAll('#tilesGrid .tile').forEach(tile => {
-        const hay = (tile.dataset.search || tile.textContent || '').toLowerCase();
-        tile.classList.toggle('hidden', Boolean(q && !hay.includes(q)));
+        tile.classList.toggle('hidden', Boolean(q && !(tile.dataset.search || '').toLowerCase().includes(q)));
       });
     }
-    function applySessionUI(user) {
-      currentUser = user;
-      lastActivityAt = Date.now();
-      updateIdlePill();
-      document.getElementById('authGate').classList.add('hidden');
-      document.getElementById('portalApp').classList.remove('hidden');
-      const posTag = user.position ? ` · ${user.position}` : '';
-      document.getElementById('userPill').textContent = `${user.fullName}${posTag} (${user.role})`;
-      tickClock();
-      const isAdmin = user.role === 'Admin';
-      const p = user.permissions || {};
-      const canUploadAny = Boolean(p.canUploadExtensions || p.canUploadDocs);
-      document.getElementById('topUsersBtn').classList.toggle('hidden', !isAdmin);
-      document.getElementById('topAlertBtn').classList.toggle('hidden', !isAdmin);
-      document.getElementById('tileUpload').classList.toggle('hidden', !canUploadAny);
-      document.getElementById('dockUploadBtn').classList.toggle('hidden', !canUploadAny);
-      document.querySelectorAll('.app-tile').forEach(btn => { btn.disabled = !p.canUseApps; });
-      const btnJawa = document.getElementById('btnUploadJawa');
-      btnJawa.disabled = p.canUploadJawaNews === false;
-      btnJawa.style.opacity = btnJawa.disabled ? '0.45' : '1';
-      renderArrivalsDonut(null);
-      renderMinimizedDock();
-      loadLatestJawaNews();
-      pollLiveAnnouncement();
-      clearInterval(announcementTimer);
-      announcementTimer = setInterval(pollLiveAnnouncement, 30000);
-    }
-    async function submitGateLogin(event) {
-      if (event) event.preventDefault();
-      const u = document.getElementById('gateUser').value;
-      const p = document.getElementById('gatePass').value;
-      const statusEl = document.getElementById('gateStatus');
-      statusEl.textContent = 'Signing in...';
-      try {
-        const res = await apiCall('loginUser', u, p);
-        if (!res || !res.success) { statusEl.textContent = res?.message || 'Sign in failed.'; return; }
-        sessionToken = res.token;
-        clearStoredSessionArtifacts();
-        statusEl.textContent = '';
-        document.getElementById('gatePass').value = '';
-        applySessionUI(res.user);
-      } catch (err) {
-        statusEl.textContent = err?.message || String(err);
-      }
-    }
-    function signOut(reason) {
-      if (sessionToken) { apiCall('logoutSession', sessionToken).catch(() => {}); }
-      clearInterval(announcementTimer);
-      announcementTimer = null;
-      liveAnnouncement = { active: false, items: [] };
-      draftAnnouncements = [];
-      renderLiveBanner(new Date());
-      sessionToken = ''; currentUser = null;
-      minimizedWindows = [];
-      activeWindow = { id: '', title: '', html: '', extraActionsHtml: '', isApp: true };
-      renderMinimizedDock();
-      closeModal('viewerModal'); closeModal('uploadModal'); closeModal('usersModal'); closeModal('alertModal');
-      clearStoredSessionArtifacts();
-      document.getElementById('portalApp').classList.add('hidden');
-      document.getElementById('authGate').classList.remove('hidden');
-      document.getElementById('gateStatus').textContent = reason === 'timeout' ? 'Signed out after 10 minutes of inactivity.' : '';
-      document.getElementById('gateUser')?.focus();
-    }
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) {
-      if (id === 'viewerModal') {
-        document.getElementById('viewerBody').innerHTML = '';
-        activeWindow = { id: '', title: '', html: '', extraActionsHtml: '', isApp: true };
-      }
-      document.getElementById(id).classList.remove('open');
-    }
 
-    function renderMinimizedDock() {
-      const wrap = document.getElementById('dockMinimizedWrap');
-      if (!wrap) return;
-      if (!minimizedWindows.length) { wrap.innerHTML = ''; return; }
-      const sep = '<div class="dock-sep"></div>';
-      const btns = minimizedWindows.map((w, idx) =>
-        `<button type="button" class="dock-task" title="Restore ${escapeHtml(w.title)}" onclick="restoreMinimizedWindow(${idx})">▢ ${escapeHtml(w.title)}</button>`
-      ).join('');
-      wrap.innerHTML = sep + btns;
-    }
-
-    function minimizeViewerWindow() {
-      if (!activeWindow.title) return;
-      const existingIdx = minimizedWindows.findIndex(w => w.title === activeWindow.title);
-      const entry = {
-        id: activeWindow.id || ('win_' + Date.now()),
-        title: activeWindow.title,
-        html: activeWindow.html,
-        extraActionsHtml: activeWindow.extraActionsHtml,
-        isApp: activeWindow.isApp
-      };
-      if (existingIdx >= 0) minimizedWindows[existingIdx] = entry;
-      else minimizedWindows.push(entry);
-      document.getElementById('viewerBody').innerHTML = '';
-      document.getElementById('viewerModal').classList.remove('open');
-      renderMinimizedDock();
-    }
-
-    function restoreMinimizedWindow(idx) {
-      const win = minimizedWindows[idx];
-      if (!win) return;
-      minimizedWindows.splice(idx, 1);
-      renderMinimizedDock();
-      showViewerModal(win.title, win.html, win.isApp, win.extraActionsHtml);
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    function openUploadModal(target) {
-      const p = currentUser?.permissions || {};
-      const sel = document.getElementById('uploadTarget');
-      sel.options[0].disabled = !p.canUploadDocs;
-      sel.options[1].disabled = !p.canUploadDocs;
-      sel.options[2].disabled = !p.canUploadExtensions;
-      if (target === 'info' && p.canUploadDocs) sel.value = 'info';
-      else if (target === 'sop' && p.canUploadDocs) sel.value = 'sop';
-      else if (target === 'extensions' && p.canUploadExtensions) sel.value = 'extensions';
-      else if (p.canUploadDocs) sel.value = 'info';
-      else if (p.canUploadExtensions) sel.value = 'extensions';
-      else return showToast('Upload permission required.');
-      document.getElementById('portalFileInput').value = '';
-      document.getElementById('portalUploadLog').textContent = '';
-      syncUploadAccept();
-      openModal('uploadModal');
-    }
-    function syncUploadAccept() {
-      const t = document.getElementById('uploadTarget').value;
-      const hint = document.getElementById('uploadFolderHint');
-      document.getElementById('portalFileInput').accept = t === 'extensions' ? '.xlsx,.xls,.csv' : '.pdf,application/pdf';
-      if (hint) {
-        hint.textContent = t === 'sop'
-          ? 'SOPs only: saves strictly to FO SOP Library folder.'
-          : (t === 'info' ? 'Daily ops: saves strictly to Documents folder (factsheets, meal plans, maps, letters).' : 'Imports property sheets into Extensions storage.');
-      }
-    }
-
-    async function openUsersModal() {
-      if (currentUser?.role !== 'Admin') return showToast('Admin access required.');
-      resetUserForm();
-      openModal('usersModal');
-      await refreshUsersTable();
-    }
-    async function refreshUsersTable() {
-      usersCache = await callGas('listUsers', sessionToken);
-      const total = usersCache.length;
-      const activeCount = usersCache.filter(u => u.active).length;
-      const disabledCount = total - activeCount;
-      document.getElementById('usersCountTotal').textContent = `${total} Total Users`;
-      document.getElementById('usersCountActive').textContent = `${activeCount} Active`;
-      document.getElementById('usersCountDisabled').textContent = `${disabledCount} Disabled`;
-      renderUsersTable();
-    }
-    function getInitials_(name, username) {
-      const src = String(name || username || '?').trim();
-      const parts = src.split(/\s+/).filter(Boolean);
-      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-      return src.slice(0, 2).toUpperCase();
-    }
-    function formatAppAccessSummary_(perms) {
-      const p = perms || {};
-      if (p.canUseApps && p.canViewExtensions && p.canViewDocs) return 'Full Access (All Apps)';
-      const list = [];
-      if (p.canUseApps) list.push('Eleanor, JFlow, Msg Drafter, Call Log');
-      if (p.canViewExtensions) list.push('Extensions');
-      if (p.canViewDocs) list.push('Docs/SOPs');
-      return list.length ? list.join(' · ') : 'Restricted';
-    }
-    function formatPermissionsSummary_(perms) {
-      const p = perms || {};
-      if (p.canUploadExtensions && p.canUploadDocs && p.canUploadJawaNews) return 'Full Upload & Edit';
-      const tags = [];
-      if (p.canUploadJawaNews) tags.push('JAWA ↑');
-      if (p.canUploadDocs) tags.push('Docs ↑');
-      if (p.canUploadExtensions) tags.push('Ext ↑');
-      return tags.length ? tags.join(' · ') : 'View Only';
-    }
-    function renderUsersTable() {
-      const q = String(document.getElementById('userSearchInput')?.value || '').trim().toLowerCase();
-      const statusFilter = document.getElementById('userStatusFilter')?.value || 'all';
-      const filtered = usersCache.filter(u => {
-        const matchesStatus = statusFilter === 'all' || (statusFilter === 'active' ? u.active : !u.active);
-        const hay = `${u.username} ${u.fullName} ${u.position || ''} ${u.role}`.toLowerCase();
-        return matchesStatus && (!q || hay.includes(q));
-      });
-
-      document.getElementById('usersTableBody').innerHTML = filtered.map(u => {
-        const p = u.permissions || {};
-        const roleCls = u.role === 'Admin' ? 'role-admin' : 'role-user';
-        return `
-        <tr>
-          <td>
-            <div class="user-cell">
-              <div class="avatar-circle">${escapeHtml(getInitials_(u.fullName, u.username))}</div>
-              <div>
-                <strong>${escapeHtml(u.username)}</strong><br>
-                <small style="color:#94a3b8;">${escapeHtml(u.fullName)}</small>
-              </div>
-            </div>
-          </td>
-          <td><span class="badge-pill pos">${escapeHtml(u.position || 'Receptionist')}</span></td>
-          <td><span class="badge-pill ${roleCls}">${escapeHtml(u.role)}</span></td>
-          <td><span class="badge-pill ${u.active ? 'active' : 'disabled'}">${u.active ? 'Active' : 'Disabled'}</span></td>
-          <td class="perm-tag">${escapeHtml(formatAppAccessSummary_(p))}</td>
-          <td class="perm-tag">${escapeHtml(formatPermissionsSummary_(p))}</td>
-          <td style="white-space:nowrap;">
-            <button type="button" class="btn" style="padding:5px 10px;font-size:11.5px;" onclick="editUser('${escapeHtml(u.username)}')">Edit</button>
-            <button type="button" class="btn" style="padding:5px 10px;font-size:11.5px;margin-left:4px;" onclick="toggleUserActive('${escapeHtml(u.username)}')">${u.active ? 'Disable' : 'Enable'}</button>
-          </td>
-        </tr>`;
-      }).join('');
-    }
-    async function toggleUserActive(username) {
-      const u = usersCache.find(x => x.username === username);
-      if (!u || currentUser?.role !== 'Admin') return;
-      await callGas('saveUserAccount', sessionToken, {
-        username: u.username,
-        fullName: u.fullName,
-        position: u.position || (u.role === 'Admin' ? 'FOM' : 'Receptionist'),
-        role: u.role,
-        active: !u.active,
-        permissions: u.permissions
-      });
-      showToast(`${u.username} ${!u.active ? 'enabled' : 'disabled'}`);
-      await refreshUsersTable();
-    }
-    function applyPositionPreset(pos) {
-      const isAdmin = currentUser?.role === 'Admin';
-      if (pos === 'FOM' && !isAdmin) return showToast('Only Admin can assign FOM.');
-      document.getElementById('uPosition').value = pos;
-      if (pos === 'FOM') {
-        document.getElementById('uRole').value = 'Admin';
-      } else if (document.getElementById('uRole').value === 'Admin' && currentUser?.username !== document.getElementById('uUsername').value) {
-        document.getElementById('uRole').value = 'User';
-      }
-      syncRolePerms();
-    }
-    function editUser(username) {
-      if (currentUser?.role !== 'Admin') return;
-      const u = usersCache.find(x => x.username === username);
-      if (!u) return;
-      document.getElementById('userFormHeading').textContent = 'Edit User: ' + u.username;
-      document.getElementById('uUsername').value = u.username; document.getElementById('uUsername').readOnly = true;
-      document.getElementById('uFullName').value = u.fullName; document.getElementById('uPassword').value = '';
-      document.getElementById('uPosition').value = u.position || (u.role === 'Admin' ? 'FOM' : 'Receptionist');
-      document.getElementById('uRole').value = u.role; document.getElementById('uActive').value = String(u.active);
-      document.getElementById('pUploadExt').checked = u.permissions.canUploadExtensions;
-      document.getElementById('pUploadDocs').checked = u.permissions.canUploadDocs;
-      document.getElementById('pUploadJawa').checked = u.permissions.canUploadJawaNews;
-      document.getElementById('pViewExt').checked = u.permissions.canViewExtensions;
-      document.getElementById('pViewDocs').checked = u.permissions.canViewDocs;
-      document.getElementById('pUseApps').checked = u.permissions.canUseApps;
-      syncRolePerms();
-    }
-    function resetUserForm() {
-      document.getElementById('userFormHeading').textContent = 'Create / Edit User';
-      document.getElementById('uUsername').value = ''; document.getElementById('uUsername').readOnly = false;
-      document.getElementById('uFullName').value = ''; document.getElementById('uPassword').value = '';
-      document.getElementById('uPosition').value = 'GRO';
-      document.getElementById('uRole').value = 'User'; document.getElementById('uActive').value = 'true';
-      document.getElementById('pUploadExt').checked = false; document.getElementById('pUploadDocs').checked = false;
-      document.getElementById('pUploadJawa').checked = true; document.getElementById('pViewExt').checked = true;
-      document.getElementById('pViewDocs').checked = true; document.getElementById('pUseApps').checked = true;
-      document.getElementById('userFormStatus').textContent = '';
-      syncRolePerms();
-    }
-    function syncPositionRole() {
-      const isAdmin = currentUser?.role === 'Admin';
-      const posSel = document.getElementById('uPosition');
-      const roleSel = document.getElementById('uRole');
-      const fomOpt = Array.from(posSel.options).find(o => o.value === 'FOM');
-      if (fomOpt) fomOpt.disabled = !isAdmin;
-      if (posSel.value === 'FOM' && isAdmin) {
-        roleSel.value = 'Admin';
-      }
-      syncRolePerms();
-    }
-    function syncRolePerms() {
-      const isAdminActor = currentUser?.role === 'Admin';
-      const posSel = document.getElementById('uPosition');
-      const roleSel = document.getElementById('uRole');
-      const fomOpt = Array.from(posSel.options).find(o => o.value === 'FOM');
-      const fomBtn = document.getElementById('presetFomBtn');
-      if (fomOpt) fomOpt.disabled = !isAdminActor;
-      if (fomBtn) fomBtn.disabled = !isAdminActor;
-      if (posSel.value === 'FOM' && roleSel.value !== 'Admin') {
-        posSel.value = 'AFOM';
-      }
-      const isAdminRow = roleSel.value === 'Admin';
-      ['pUploadExt', 'pUploadDocs', 'pUploadJawa', 'pViewExt', 'pViewDocs', 'pUseApps'].forEach(id => {
-        const el = document.getElementById(id);
-        if (isAdminRow) el.checked = true;
-        el.disabled = isAdminRow;
-      });
-    }
-    async function submitUserForm(e) {
-      e.preventDefault();
-      if (currentUser?.role !== 'Admin') return;
-      const status = document.getElementById('userFormStatus');
-      status.textContent = 'Saving...';
-      try {
-        await callGas('saveUserAccount', sessionToken, {
-          username: document.getElementById('uUsername').value,
-          fullName: document.getElementById('uFullName').value,
-          password: document.getElementById('uPassword').value,
-          position: document.getElementById('uPosition').value,
-          role: document.getElementById('uRole').value,
-          active: document.getElementById('uActive').value === 'true',
-          permissions: {
-            canUploadExtensions: document.getElementById('pUploadExt').checked,
-            canUploadDocs: document.getElementById('pUploadDocs').checked,
-            canUploadJawaNews: document.getElementById('pUploadJawa').checked,
-            canViewExtensions: document.getElementById('pViewExt').checked,
-            canViewDocs: document.getElementById('pViewDocs').checked,
-            canUseApps: document.getElementById('pUseApps').checked
-          }
-        });
-        status.textContent = '✓ Saved.'; resetUserForm(); await refreshUsersTable();
-      } catch (err) { status.textContent = '✕ ' + err.message; }
-    }
-
-    async function openTool(name) {
-      const p = currentUser?.permissions || {};
-      if (name === 'extensions') { if (!p.canViewExtensions) return showToast('No Extensions access.'); await openExtensionsDirectory(); return; }
-      if (name === 'documents') { if (!p.canViewDocs) return showToast('No document access.'); await openDocLibrary('info'); return; }
-      if (!p.canUseApps) return showToast('No App access.');
+    function openTool(name) {
       const app = APPS[name];
       if (!app) return;
       if (app.mode === 'external') { window.open(app.url, '_blank', 'noopener,noreferrer'); return; }
-      showViewerModal(app.label, `<iframe class="app-frame" src="${escapeHtml(app.url)}" allow="clipboard-read; clipboard-write"></iframe>`, true, `<a class="btn" href="${escapeHtml(app.url)}" target="_blank" rel="noopener noreferrer">Open in Tab</a>`);
+      showViewerModal(app.label, `<iframe class="app-frame" src="${escapeHtml(app.url)}"></iframe>`, `<a class="btn" href="${escapeHtml(app.url)}" target="_blank" rel="noopener">Open in Tab</a>`);
     }
 
     function openResortHoursModal() {
-      const cats = ['All', 'Buffet', 'À La Carte', 'Bars', 'Facilities'];
-      const pills = cats.map(c => `<button type="button" class="btn ${c === activeTimingCat ? 'gold' : ''}" onclick="setTimingCat('${c}')">${c}</button>`).join('');
-      const q = document.getElementById('timingsSearch')?.value || '';
-      const html = `
-        <div style="font-size:12px;color:#f6e7c6;margin-bottom:10px;">${escapeHtml(RESORT_TIMINGS_NOTE)}</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">${pills}</div>
-        <input id="timingsSearch" type="search" value="${escapeHtml(q)}" placeholder="Filter restaurant, villa range, or facility..." oninput="filterTimings(this.value)" style="margin-bottom:12px;" />
-        <div id="timingsList" style="overflow:auto;flex:1;">${renderTimingsRows(q)}</div>
-      `;
-      showViewerModal('Resort Timings & Restaurant Hours', html, true);
+      const html = RESORT_TIMINGS.map(t => `<div style="display:flex;justify-content:space-between;gap:12px;padding:12px;border:1px solid rgba(255,255,255,0.14);border-radius:10px;margin-bottom:8px;"><div><strong>${escapeHtml(t.area)}</strong><br><small style="color:#9fb3d1;">${escapeHtml(t.island)}</small></div><div style="color:var(--gold);font-weight:700;">${escapeHtml(t.hours)}</div></div>`).join('');
+      showViewerModal('Resort Timings', `<div style="overflow:auto;flex:1;">${html}</div>`);
     }
-    function setTimingCat(cat) { activeTimingCat = cat; openResortHoursModal(); }
-    function renderTimingsRows(q) {
-      const needle = String(q || '').trim().toLowerCase();
-      return RESORT_TIMINGS
-        .filter(t => activeTimingCat === 'All' || t.category === activeTimingCat)
-        .filter(t => !needle || `${t.category} ${t.area} ${t.island} ${t.hours}`.toLowerCase().includes(needle))
-        .map(t => `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid rgba(255,255,255,0.14);border-radius:10px;background:rgba(255,255,255,0.05);margin-bottom:8px;">
-          <div><strong>${escapeHtml(t.area)}</strong><br><small style="color:#9fb3d1;">${escapeHtml(t.island)}</small></div>
-          <div style="color:var(--gold);font-weight:700;text-align:right;">${escapeHtml(t.hours)}</div>
-        </div>`).join('');
-    }
-    function filterTimings(q) { const el = document.getElementById('timingsList'); if (el) el.innerHTML = renderTimingsRows(q); }
 
     async function openDocLibrary(category) {
-      if (!currentUser?.permissions?.canViewDocs) return showToast('No document access.');
-      activeDocCategory = category === 'info' ? 'info' : 'sop';
-      const docs = await callGas('listDocumentsByCategory', sessionToken, activeDocCategory);
-      docCache[activeDocCategory] = docs || [];
-      renderDocList('');
-    }
-    function buildDocRowsHtml(filterText) {
-      const q = String(filterText || '').trim().toLowerCase();
-      const list = (docCache[activeDocCategory] || []).filter(d => !q || d.name.toLowerCase().includes(q));
-      const label = activeDocCategory === 'info' ? 'Documents (Daily Ops)' : 'SOP PDFs';
-      const isAdmin = currentUser?.role === 'Admin';
-      if (!list.length) return `<p style="margin:0;">No ${label} uploaded yet.</p>`;
-      return list.map((d, i) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(255,255,255,0.14);border-radius:10px;background:rgba(255,255,255,0.05);margin-bottom:8px;">
-        <div style="min-width:0;"><strong style="display:block;color:#f8fafc;word-break:break-word;">${escapeHtml(d.name)}</strong><small style="color:#9fb3d1;">${label} • Updated ${new Date(d.updated).toLocaleDateString()}</small></div>
-        <div style="display:flex;gap:6px;flex-shrink:0;">
-          <button type="button" class="btn gold" style="padding:6px 12px;" onclick="readDocPdf(${i})">Read PDF</button>
-          <a class="btn" style="padding:6px 10px;" href="${escapeHtml(d.url)}" target="_blank" rel="noopener">Tab</a>
-          ${isAdmin ? `<button type="button" class="btn" style="padding:6px 10px;border-color:#f87171;color:#fecaca;" onclick="deleteDocPdf(${i})">Delete</button>` : ''}
-        </div>
-      </div>`).join('');
-    }
-    function renderDocList(filterText) {
-      const title = activeDocCategory === 'info' ? 'Documents — Factsheets, Meal Plans, Maps & Daily Ops' : 'FO SOPs — SOP PDF Library Only';
-      const uploadBtn = currentUser?.permissions?.canUploadDocs ? `<button type="button" class="btn gold" onclick="openUploadModal('${activeDocCategory}')">Upload Here</button>` : '';
-      const html = `<input type="search" placeholder="Search PDFs..." oninput="document.getElementById('docRows').innerHTML = buildDocRowsHtml(this.value)" style="margin-bottom:12px;" /><div id="docRows" style="overflow:auto;flex:1;">${buildDocRowsHtml(filterText)}</div>`;
-      showViewerModal(title, html, true, uploadBtn);
-    }
-    function readDocPdf(idx) {
-      const doc = (docCache[activeDocCategory] || [])[idx];
-      if (!doc) return;
-      showViewerModal(doc.name, `<iframe class="app-frame" src="${escapeHtml(doc.previewUrl)}" allow="autoplay"></iframe>`, true, `<button type="button" class="btn" onclick="renderDocList('')">← Back to List</button><a class="btn" href="${escapeHtml(doc.url)}" target="_blank" rel="noopener">Open in Tab</a>`);
-    }
-    async function deleteDocPdf(idx) {
-      if (currentUser?.role !== 'Admin') return showToast('Admin access required.');
-      const doc = (docCache[activeDocCategory] || [])[idx];
-      if (!doc) return;
-      if (!confirm(`Remove "${doc.name}" from ${activeDocCategory === 'sop' ? 'FO SOP Library' : 'Documents'}?`)) return;
-      try {
-        await callGas('deleteDocumentByCategory', sessionToken, activeDocCategory, doc.id);
-        showToast('Removed ' + doc.name);
-        await openDocLibrary(activeDocCategory);
-      } catch (err) {
-        showToast('Delete failed: ' + (err?.message || err));
-      }
+      const docs = await apiCall('listDocumentsByCategory', sessionToken, category);
+      const html = (docs || []).length
+        ? docs.map(d => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid rgba(255,255,255,0.14);border-radius:10px;margin-bottom:8px;"><strong>${escapeHtml(d.name)}</strong><a class="btn gold" href="${escapeHtml(d.url)}" target="_blank" rel="noopener">Open PDF</a></div>`).join('')
+        : '<p>No PDFs found.</p>';
+      showViewerModal(category === 'info' ? 'Documents' : 'FO SOPs', `<div style="overflow:auto;flex:1;">${html}</div>`);
     }
 
-    async function openExtensionsDirectory() {
-      const props = await callGas('getExtensionProperties', sessionToken);
-      extCache.properties = props;
-      if (!props.length) { showViewerModal('Extensions Directory', '<p>No property sheets imported yet.</p>', true); return; }
-      const defaultTab = extCache.currentTab && props.some(p => p.tabName === extCache.currentTab) ? extCache.currentTab : props[0].tabName;
-      const controlsHtml = `
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
-          <label style="font-size:12px;color:#f6e7c6;display:flex;align-items:center;gap:6px;">Property:
-            <select id="extPropertySelect" onchange="loadPropertyExtensions(this.value)" style="width:auto;min-width:240px;">${props.map(p => `<option value="${escapeHtml(p.tabName)}" ${p.tabName === defaultTab ? 'selected' : ''}>${escapeHtml(p.label)}</option>`).join('')}</select>
-          </label>
-          <input id="extSearchInput" type="search" placeholder="Search department, position, name, ext, mobile, email..." oninput="renderMergedExtensionsTable()" style="flex:1;min-width:260px;" />
-          <button type="button" class="btn" onclick="clearExtSearch()">Clear</button>
-        </div>
-        <div id="extMeta" style="font-size:12px;color:#9fb3d1;margin-bottom:8px;"></div>
-        <div id="extTableContainer" class="viewer-wrap"></div>`;
-      showViewerModal('Extensions Directory', controlsHtml, true);
-      await loadPropertyExtensions(defaultTab);
-    }
-    function clearExtSearch() { const inp = document.getElementById('extSearchInput'); if (inp) inp.value = ''; renderMergedExtensionsTable(); }
-    async function loadPropertyExtensions(tabName) {
-      extCache.currentTab = tabName;
-      const payload = await callGas('getExtensionsSheetWithMerges', sessionToken, tabName);
-      extCache.rows = payload.rows || []; extCache.merges = payload.merges || [];
-      renderMergedExtensionsTable();
-    }
-    function renderMergedExtensionsTable() {
-      const container = document.getElementById('extTableContainer');
-      const meta = document.getElementById('extMeta');
-      if (!container) return;
-      const rows = extCache.rows; const merges = extCache.merges || [];
-      if (!rows.length) { container.innerHTML = '<div style="padding:14px;">No rows found.</div>'; return; }
-      const q = (document.getElementById('extSearchInput')?.value || '').trim().toLowerCase();
-      const maxCols = Math.max(...rows.map(r => r.length));
-      const mergeStartMap = new Map(); const coveredSet = new Set();
-      merges.forEach(m => {
-        mergeStartMap.set(`${m.r1},${m.c1}`, { rowspan: Math.max(1, m.r2 - m.r1 + 1), colspan: Math.max(1, m.c2 - m.c1 + 1) });
-        for (let r = m.r1; r <= m.r2; r++) for (let c = m.c1; c <= m.c2; c++) if (r !== m.r1 || c !== m.c1) coveredSet.add(`${r},${c}`);
-      });
-      const rowIndices = [];
-      for (let r = 0; r < rows.length; r++) {
-        if (!rows[r].some(v => String(v || '').trim() !== '')) continue;
-        if (!q || rows[r].some(v => String(v || '').toLowerCase().includes(q))) rowIndices.push(r);
-      }
-      if (meta) meta.textContent = q ? `Search matches: ${rowIndices.length} rows` : `Merged sheet (${rowIndices.length} rows, ${merges.length} merges) • Click cell to copy`;
-      let html = '<table class="viewer-table"><tbody>';
-      for (const r of rowIndices) {
-        const row = rows[r];
-        const nonEmpty = row.map(v => String(v || '').trim()).filter(Boolean);
-        const isBanner = !q && nonEmpty.length === 1 && nonEmpty[0].length > 8 && /resorts|maldives|list|directory|extension/i.test(nonEmpty[0]);
-        const isHeader = !q && row.some(v => /^(department|extension|ext|position|name)$/i.test(String(v || '').trim()));
-        html += `<tr class="${isBanner ? 'banner-row' : (isHeader ? 'header-row' : '')}">`;
-        for (let c = 0; c < maxCols; c++) {
-          const key = `${r},${c}`;
-          if (!q && coveredSet.has(key)) continue;
-          const mInfo = !q ? mergeStartMap.get(key) : null;
-          const span = mInfo ? `${mInfo.rowspan > 1 ? ` rowspan="${mInfo.rowspan}"` : ''}${mInfo.colspan > 1 ? ` colspan="${mInfo.colspan}"` : ''}` : '';
-          const val = String(row[c] ?? '').trim();
-          html += `<td class="${val ? 'copyable' : ''}"${span}${val ? ' onclick="copyCellValue(this)"' : ''}>${escapeHtml(val)}</td>`;
-        }
-        html += '</tr>';
-      }
-      container.innerHTML = html + '</tbody></table>';
-    }
-    function copyCellValue(td) { const text = td.textContent.trim(); if (text && navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast('Copied: ' + text)).catch(() => {}); }
-
-    function showViewerModal(title, html, isApp, extraActionsHtml) {
-      minimizedWindows = minimizedWindows.filter(w => w.title !== title);
-      renderMinimizedDock();
-      activeWindow = { id: 'win_' + title, title, html, extraActionsHtml: extraActionsHtml || '', isApp: Boolean(isApp) };
-      document.getElementById('viewerTitle').textContent = title;
-      document.getElementById('viewerActions').innerHTML = `${extraActionsHtml || ''}<button type="button" class="btn" onclick="minimizeViewerWindow()">Minimize</button><button type="button" class="btn" onclick="closeModal('viewerModal')">Close</button>`;
-      document.getElementById('viewerBody').innerHTML = html;
-      openModal('viewerModal');
-    }
-    function escapeHtml(v) { return String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
-    function triggerJawaUpload() {
-      if (currentUser?.permissions?.canUploadJawaNews === false) return showToast('You do not have permission to upload JAWA News.');
-      const inp = document.getElementById('jawaFileInput'); inp.value = ''; inp.click();
-    }
-    function isVillaCode_(val) {
-      return /^(?:MBV|M3B|MWP|MBP|DBV|DBP|DWP|D3B|V|R)\s*\d{2,4}[A-Z]?$/i.test(String(val || '').trim());
-    }
-    function normalizeVillaCode_(val) {
-      const s = String(val || '').trim().toUpperCase();
-      if (/^OWNERS?\s*VILLA$/i.test(s)) return 'OWNERS VILLA';
-      const m = s.match(/\b((?:MBV|M3B|MWP|MBP|DBV|DBP|DWP|D3B|V|R)\s*\d{2,4}[A-Z]?)\b/i);
-      return m ? m[1].replace(/\s+/g, ' ').toUpperCase() : '';
-    }
-    function isLikelyGuestName_(val) {
-      const s = String(val || '').trim();
-      if (!s || /^\d{3,}$/.test(s) || isVillaCode_(s) || /^OWNERS?\s*VILLA$/i.test(s)) return false;
-      return /[a-zA-Z]{2,}/.test(s);
-    }
-    function detectRemarksFlags_(text) {
-      const t = String(text || '').toLowerCase();
-      return {
-        vip: /\b(vip|vvip|vip\s*os|os\s*vip|ucchu\s*vip)\b/.test(t),
-        vipOs: /\b(vip\s*os|os\s*vip|vipos)\b/.test(t),
-        owner: /\b(larse|larsen|owner|owners)\b/.test(t),
-        repeater: /\b(repeater|repeat\s*guest|returning\s*guest)\b/.test(t),
-        ccr: /\b(ccr|repeat\s*ccr|ccr\s*repeater)\b/.test(t)
-      };
-    }
-    function formatRemarkBadge_(flags, remarkText) {
-      const tags = [];
-      if (flags.vipOs) tags.push('VIP OS');
-      else if (flags.vip) tags.push('VIP');
-      if (flags.owner) tags.push('Owner');
-      if (flags.ccr) tags.push('CCR');
-      if (flags.repeater) tags.push('Repeater');
-      if (tags.length) return tags.join(' · ');
-      return (remarkText && remarkText !== '-') ? remarkText : '';
-    }
-    function extractGuestAndRemark_(row, headers, idxName, idxRemarks, idxVip) {
-      const guestRaw = idxName >= 0 ? String(row[idxName] || '').trim() : '';
-      const guestName = isLikelyGuestName_(guestRaw)
-        ? guestRaw
-        : (row.slice(1, 6).map(v => String(v || '').trim()).find(v => isLikelyGuestName_(v)) || '-');
-
-      const remarksRaw = idxRemarks >= 0 ? String(row[idxRemarks] || '').trim() : '';
-      const vipCodeRaw = idxVip >= 0 ? String(row[idxVip] || '').trim() : '';
-      const remarks = remarksRaw || (vipCodeRaw && vipCodeRaw !== '-' ? `VIP ${vipCodeRaw}` : '-');
-
-      return { guestName, remarks, vipCodeRaw };
-    }
-
-    function parseDailyInfoWorkbook(file) {
-      return new Promise((resolve, reject) => {
-        if (typeof XLSX === 'undefined') return reject(new Error('Excel parser failed to load.'));
-        const reader = new FileReader();
-        reader.onload = e => {
-          try {
-            const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
-            const matchedName = wb.SheetNames.find(n => /daily\s*info/i.test(n)) || wb.SheetNames[0];
-            const rows = XLSX.utils.sheet_to_json(wb.Sheets[matchedName], { header: 1, defval: '' });
-
-            const remarksByVilla = new Map();
-            let inRemarksTable = false;
-            let remIdxVilla = 0, remIdxRemarks = -1;
-            for (let r = 0; r < rows.length; r++) {
-              const row = rows[r];
-              const a = String(row[0] || '').trim().toLowerCase();
-              const low = row.map(c => String(c || '').trim().toLowerCase()).join(' ');
-              if (a === 'villa' && low.includes('remark')) {
-                inRemarksTable = true;
-                remIdxVilla = 0;
-                remIdxRemarks = row.findIndex(c => /remark/i.test(String(c || '')));
-                continue;
-              }
-              if (!inRemarksTable) continue;
-              const vCode = normalizeVillaCode_(row[remIdxVilla]);
-              if (!vCode) continue;
-              const remText = remIdxRemarks >= 0 ? String(row[remIdxRemarks] || '').trim() : '';
-              if (remText && remText !== '-' && !remarksByVilla.has(vCode)) {
-                remarksByVilla.set(vCode, remText);
-              }
-            }
-
-            const arrMap = new Map();
-            const depMap = new Map();
-            const moveVillaSet = new Set();
-            const vipArrivals = [];
-            const vipDepartures = [];
-            const flaggedArrivals = [];
-            const flaggedDepartures = [];
-
-            let section = '';
-            let headers = [];
-            let idxVilla = 0, idxName = 2, idxVip = -1, idxRemarks = -1;
-            let vipArrivalsCount = 0, vipDeparturesCount = 0, vipMoves = 0;
-            let vipOsCount = 0, ownerCount = 0, repeaterCount = 0, ccrCount = 0, totalRemarksHits = 0;
-
-            for (let r = 0; r < rows.length; r++) {
-              const row = rows[r];
-              const nonEmpty = row.map(c => String(c || '').trim()).filter(Boolean);
-              if (!nonEmpty.length) continue;
-
-              const firstCell = String(row[0] || '').trim();
-              const firstLow = firstCell.toLowerCase();
-              const line = nonEmpty.join(' | ');
-              const low = line.toLowerCase();
-
-              if (firstLow === 'villa' && low.includes('remark')) break;
-
-              if (/^arrival\b/i.test(firstCell) && !/departure/i.test(firstCell)) {
-                section = 'arr';
-                headers = [];
-                continue;
-              }
-              if (/^departure\b/i.test(firstCell)) {
-                section = 'dep';
-                headers = [];
-                continue;
-              }
-              if (/^(room|villa)\s*moves?\b/i.test(firstCell) || /^moving\s*from\b/i.test(firstLow)) {
-                section = 'move';
-                headers = [];
-                continue;
-              }
-
-              if (firstLow.includes('villa') && low.includes('guest')) {
-                headers = row;
-                idxVilla = 0;
-                idxName = Math.max(0, row.findIndex(c => /guest\s*name/i.test(String(c || ''))));
-                idxVip = row.findIndex(c => /^\s*vip\s*$/i.test(String(c || '')));
-                idxRemarks = row.findIndex(c => /remark/i.test(String(c || '')));
-                continue;
-              }
-              if (firstLow.includes('moving') && low.includes('guest')) {
-                section = 'move';
-                headers = row;
-                idxVilla = 0;
-                idxName = Math.max(0, row.findIndex(c => /guest\s*name/i.test(String(c || ''))));
-                idxVip = row.findIndex(c => /^\s*vip\s*$/i.test(String(c || '')));
-                idxRemarks = row.findIndex(c => /remark/i.test(String(c || '')));
-                continue;
-              }
-
-              if (!section || /^total\b/i.test(firstLow)) continue;
-
-              const villaCode = normalizeVillaCode_(row[idxVilla]);
-              if (!villaCode || (!isVillaCode_(villaCode) && villaCode !== 'OWNERS VILLA')) continue;
-
-              const extracted = extractGuestAndRemark_(row, headers, idxName, idxRemarks, idxVip);
-              let remarkText = extracted.remarks;
-              if ((remarkText === '-' || !remarkText) && remarksByVilla.has(villaCode)) {
-                remarkText = remarksByVilla.get(villaCode);
-              }
-
-              const flags = detectRemarksFlags_(`${remarkText} | ${line}`);
-              const badge = formatRemarkBadge_(flags, remarkText);
-              const isVip = flags.vip || flags.vipOs;
-              const isFlagged = isVip || flags.owner || flags.repeater || flags.ccr;
-
-              if (isFlagged) {
-                totalRemarksHits += 1;
-                if (flags.vipOs) vipOsCount += 1;
-                if (flags.owner) ownerCount += 1;
-                if (flags.repeater) repeaterCount += 1;
-                if (flags.ccr) ccrCount += 1;
-              }
-
-              if (section === 'move') {
-                moveVillaSet.add(villaCode);
-                if (isVip) vipMoves += 1;
-              } else if (section === 'arr') {
-                if (!arrMap.has(villaCode)) {
-                  arrMap.set(villaCode, { key: villaCode, villa: villaCode, name: extracted.guestName, remarks: remarkText, badge });
-                }
-                if (isVip) {
-                  vipArrivalsCount += 1;
-                  vipArrivals.push({ villa: villaCode, name: extracted.guestName, remarks: remarkText || badge });
-                } else if (isFlagged) {
-                  flaggedArrivals.push({ villa: villaCode, name: extracted.guestName, remarks: remarkText || badge });
-                }
-              } else if (section === 'dep') {
-                if (!depMap.has(villaCode)) {
-                  depMap.set(villaCode, { key: villaCode, villa: villaCode, name: extracted.guestName, remarks: remarkText, badge });
-                }
-                if (isVip) {
-                  vipDeparturesCount += 1;
-                  vipDepartures.push({ villa: villaCode, name: extracted.guestName, remarks: remarkText || badge });
-                } else if (isFlagged) {
-                  flaggedDepartures.push({ villa: villaCode, name: extracted.guestName, remarks: remarkText || badge });
-                }
-              }
-            }
-
-            const arrivals = Array.from(arrMap.values());
-            const departures = Array.from(depMap.values());
-            const villaMovesCount = moveVillaSet.size;
-
-            resolve({
-              fileName: file.name,
-              sheetUsed: matchedName,
-              summary: {
-                arrivalsCount: arrivals.length,
-                departuresCount: departures.length,
-                villaMovesCount,
-                vipArrivals: vipArrivalsCount,
-                vipDepartures: vipDeparturesCount,
-                vipMoves,
-                vipOsCount,
-                ownerCount,
-                repeaterCount,
-                ccrCount,
-                remarksHighlightsCount: totalRemarksHits,
-                totalRows: arrivals.length + departures.length + villaMovesCount
-              },
-              lists: { arrivals, departures, moves: [], vipArrivals, vipDepartures, flaggedArrivals, flaggedDepartures }
-            });
-          } catch (err) { reject(err); }
-        };
-        reader.onerror = () => reject(reader.error || new Error('Failed to read file.'));
-        reader.readAsArrayBuffer(file);
-      });
-    }
-
-    function renderArrivalsDonut(rec) {
-      const wrap = document.getElementById('arrivalsDonutWrap');
-      if (!wrap) return;
-      const s = rec?.summary || {};
-      const segments = [
-        { label: 'Arrival Villas', value: Number(s.arrivalsCount || 0), color: '#3b82f6' },
-        { label: 'Departure Villas', value: Number(s.departuresCount || 0), color: '#22c55e' },
-        { label: 'Villa Moves', value: Number(s.villaMovesCount || 0), color: '#f59e0b' },
-        { label: 'VIP (Arr+Dep)', value: Number(s.vipArrivals || 0) + Number(s.vipDepartures || 0), color: '#e879f9' }
-      ];
-      const total = segments.slice(0, 3).reduce((acc, x) => acc + x.value, 0);
-      const r = 36, circ = 2 * Math.PI * r;
-      let offset = 0;
-      const circles = segments.slice(0, 3).map(seg => {
-        const len = (total > 0 ? seg.value / total : 0) * circ;
-        const el = `<circle cx="48" cy="48" r="${r}" fill="none" stroke="${seg.color}" stroke-width="12" stroke-dasharray="${len} ${circ}" stroke-dashoffset="${-offset}" />`;
-        offset += len;
-        return el;
-      }).join('');
-      const legend = segments.map((seg, i) => `<div style="display:flex;align-items:center;gap:7px;font-size:11.5px;margin-bottom:4px;"><span style="width:9px;height:9px;border-radius:50%;background:${seg.color};display:inline-block;"></span><span style="flex:1;">${seg.label}</span><strong>${seg.value}${(i < 3 && total > 0) ? ` (${Math.round((seg.value / total) * 100)}%)` : ''}</strong></div>`).join('');
-      wrap.innerHTML = `<svg width="96" height="96" viewBox="0 0 96 96" style="transform:rotate(-90deg);flex-shrink:0;"><circle cx="48" cy="48" r="${r}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="12" />${circles}</svg><div style="flex:1;min-width:130px;"><div style="font-size:10.5px;color:#dbeafe;margin-bottom:5px;">Villas Total: <strong>${total}</strong></div>${legend}</div>`;
-    }
-
-    function renderJawaNews(rec) {
-      jawaLatest = rec;
-      const s = rec?.summary || {};
-      const arrTotal = Number(s.arrivalsCount || 0);
-      const depTotal = Number(s.departuresCount || 0);
-      const arrivedCount = (rec?.checkins?.arrivedKeys || []).length;
-      const departedCount = (rec?.checkins?.departedKeys || []).length;
-      const arrBal = Math.max(0, arrTotal - arrivedCount);
-      const depBal = Math.max(0, depTotal - departedCount);
-
-      document.getElementById('kpiArrivals').textContent = arrivedCount ? `${arrBal}/${arrTotal}` : String(arrTotal);
-      document.getElementById('kpiDepartures').textContent = departedCount ? `${depBal}/${depTotal}` : String(depTotal);
-      document.getElementById('kpiMoves').textContent = s.villaMovesCount || 0;
-      document.getElementById('kpiRemarksTotal').textContent = s.remarksHighlightsCount || 0;
-
-      document.getElementById('kpiVipArr').textContent = `VIP: ${s.vipArrivals || 0} (click)`;
-      document.getElementById('kpiVipDep').textContent = `VIP: ${s.vipDepartures || 0} (click)`;
-      document.getElementById('kpiVipMove').textContent = `VIP: ${s.vipMoves || 0}`;
-      document.getElementById('kpiRemarksTags').textContent = `Rep ${s.repeaterCount || 0} · CCR ${s.ccrCount || 0} · Own ${s.ownerCount || 0}`;
-
-      const remarksEl = document.getElementById('jawaRemarksBreakdown');
-      if (remarksEl) remarksEl.textContent = rec ? `VIP OS: ${s.vipOsCount || 0} · Repeater: ${s.repeaterCount || 0} · CCR: ${s.ccrCount || 0} · Larsen/Owner: ${s.ownerCount || 0}` : '';
-
-      document.getElementById('jawaMeta').textContent = rec ? `${rec.sheetUsed} • ${rec.fileName} • ${new Date(rec.uploadedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'No JAWA News uploaded yet.';
-
-      const dl = document.getElementById('jawaDownloadLink');
-      if (rec?.originalFile?.downloadUrl) { dl.href = rec.originalFile.downloadUrl; dl.classList.remove('hidden'); }
-      else dl.classList.add('hidden');
-      renderArrivalsDonut(rec);
-    }
-
-    function openVipModal(kind) {
-      const isDep = kind === 'dep';
-      const vipList = (jawaLatest?.lists?.[isDep ? 'vipDepartures' : 'vipArrivals']) || [];
-      const fallbackList = (jawaLatest?.lists?.[isDep ? 'flaggedDepartures' : 'flaggedArrivals']) || [];
-      const list = vipList.length ? vipList : fallbackList;
-      const title = isDep ? 'VIP Departures — Villa, Guest & Remarks' : 'VIP Arrivals — Villa, Guest & Remarks';
-      const note = !vipList.length && fallbackList.length
-        ? '<div style="font-size:12px;color:#f6e7c6;margin-bottom:8px;">No literal VIP tag found in this section; showing Repeater / CCR / Owner guests instead.</div>'
-        : '';
-      const body = list.length
-        ? `${note}<div class="viewer-wrap"><table class="users-table"><thead><tr><th>Villa</th><th>Guest Name</th><th>Remarks</th></tr></thead><tbody>${list.map(x => `<tr><td><strong>${escapeHtml(x.villa || '-')}</strong></td><td>${escapeHtml(x.name || '-')}</td><td>${escapeHtml(x.remarks || '-')}</td></tr>`).join('')}</tbody></table></div>`
-        : '<p>No VIP or remark details found in this snapshot. Re-upload JAWA News to populate VIP lists.</p>';
-      showViewerModal(title, body, true);
-    }
-
-    function openMovementChecklist(kind) {
-      const isDep = kind === 'dep';
-      const items = (jawaLatest?.lists?.[isDep ? 'departures' : 'arrivals']) || [];
-      const checkedSet = new Set((jawaLatest?.checkins?.[isDep ? 'departedKeys' : 'arrivedKeys']) || []);
-      const remaining = Math.max(0, items.length - checkedSet.size);
-      const rowsHtml = items.length
-        ? items.map(it => `<label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(255,255,255,0.14);border-radius:10px;background:rgba(255,255,255,0.05);margin-bottom:8px;cursor:pointer;">
-            <input type="checkbox" ${checkedSet.has(it.key) ? 'checked' : ''} onchange="toggleMovementCheck('${kind}','${escapeHtml(it.key)}',this.checked)" />
-            <strong style="min-width:92px;color:var(--gold);">${escapeHtml(it.villa || '-')}</strong>
-            <span style="flex:1;">${escapeHtml(it.name || 'Guest')}</span>
-            <small style="color:#f6e7c6;font-weight:600;">${escapeHtml(it.badge || it.remarks || '')}</small>
-          </label>`).join('')
-        : '<p>No villa list stored yet. Re-upload JAWA News to enable check-offs.</p>';
-      const html = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <div id="balanceCounter" style="font-size:15px;font-weight:700;color:var(--gold);">Balance ${isDep ? 'Departures' : 'Arrivals'}: ${remaining} / ${items.length}</div>
-          <button type="button" class="btn" onclick="resetMovementCheckins('${kind}')">Reset Check-offs</button>
-        </div>
-        <div style="overflow:auto;flex:1;">${rowsHtml}</div>`;
-      showViewerModal(isDep ? 'Departure Villas Check-Off' : 'Arrival Villas Check-Off', html, true);
-    }
-
-    async function toggleMovementCheck(kind, key, isChecked) {
-      if (!jawaLatest) return;
-      jawaLatest.checkins = jawaLatest.checkins || { arrivedKeys: [], departedKeys: [] };
-      const prop = kind === 'dep' ? 'departedKeys' : 'arrivedKeys';
-      const set = new Set(jawaLatest.checkins[prop]);
-      if (isChecked) set.add(key); else set.delete(key);
-      jawaLatest.checkins[prop] = Array.from(set);
-      const total = (jawaLatest.lists?.[kind === 'dep' ? 'departures' : 'arrivals'] || []).length;
-      const el = document.getElementById('balanceCounter');
-      if (el) el.textContent = `Balance ${kind === 'dep' ? 'Departures' : 'Arrivals'}: ${Math.max(0, total - set.size)} / ${total}`;
-      renderJawaNews(jawaLatest);
-      try { await callGas('updateJawaCheckins', sessionToken, jawaLatest.checkins); } catch (e) { showToast('Could not sync check-off'); }
-    }
-
-    async function resetMovementCheckins(kind) {
-      if (!jawaLatest) return;
-      jawaLatest.checkins = jawaLatest.checkins || { arrivedKeys: [], departedKeys: [] };
-      jawaLatest.checkins[kind === 'dep' ? 'departedKeys' : 'arrivedKeys'] = [];
-      await callGas('updateJawaCheckins', sessionToken, jawaLatest.checkins);
-      renderJawaNews(jawaLatest);
-      openMovementChecklist(kind);
-    }
-
-    function openOriginalJawaExcel() {
-      const url = jawaLatest?.originalFile?.url;
-      if (!url) return showToast('Upload a JAWA News Excel file first.');
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-
-    async function handleJawaNewsUpload(input) {
-      const file = input.files?.[0];
-      if (!file) return;
-      document.getElementById('jawaMeta').textContent = `Reading ${file.name}...`;
-      try {
-        const [parsed, rawBase64] = await Promise.all([parseDailyInfoWorkbook(file), readFileAsBase64(file)]);
-        const payload = Object.assign({}, parsed, { rawBase64, mimeType: file.type || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-        const res = await callGas('saveJawaNewsSnapshot', sessionToken, payload);
-        renderJawaNews(res.record);
-        showToast('JAWA News saved (original Excel preserved)');
-      } catch (err) {
-        const msg = err?.message || String(err);
-        document.getElementById('jawaMeta').textContent = 'Upload failed: ' + msg;
-        showToast('Upload failed: ' + msg);
-      } finally { input.value = ''; }
-    }
-
-    async function loadLatestJawaNews() {
-      try { const rec = await callGas('getLatestJawaNews', sessionToken); renderJawaNews(rec); } catch (e) {}
-    }
-
-    async function submitPortalUploads() {
-      const target = document.getElementById('uploadTarget').value;
-      const files = Array.from(document.getElementById('portalFileInput').files);
-      const log = document.getElementById('portalUploadLog');
-      if (!files.length) { log.textContent = 'Select at least one file first.'; return; }
-      log.textContent = `Uploading ${files.length} file(s)...\n`;
-      const concurrency = target === 'extensions' ? 1 : 3;
-      let index = 0, abortRemaining = false;
-      async function worker() {
-        while (index < files.length && !abortRemaining) {
-          const file = files[index++];
-          try {
-            if (target === 'extensions') {
-              const sheetMap = await parseWorkbookSheets(file);
-              const res = await callGas('importExtensionsWorkbook', sessionToken, sheetMap);
-              if (!res.success) throw new Error(res.message);
-              log.textContent += `✓ ${file.name}: ${res.properties.length} properties (${res.totalRows} rows)\n`;
-            } else {
-              const chosenCat = target === 'info' ? 'info' : 'sop';
-              const base64 = await readFileAsBase64(file);
-              const res = await callGas('uploadDocumentByCategory', sessionToken, { name: file.name, mimeType: file.type || 'application/pdf', category: chosenCat, base64 });
-              log.textContent += `✓ ${file.name}: ${res.action} in ${chosenCat === 'info' ? 'Documents' : 'FO SOP Library'}\n`;
-              docCache[chosenCat] = [];
-            }
-          } catch (err) {
-            const msg = err?.message || String(err);
-            log.textContent += `✕ ${file.name}: ${msg}\n`;
-            if (/FACTSHEETS_FOLDER_ID|SOP_FOLDER_ID/i.test(msg)) abortRemaining = true;
-          }
-        }
-      }
-      await Promise.all(Array.from({ length: Math.min(concurrency, files.length) }, worker));
-    }
-
-    function parseWorkbookSheets(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = e => {
-          try {
-            const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
-            const sheetMap = {};
-            wb.SheetNames.forEach(name => {
-              const ws = wb.Sheets[name];
-              const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
-              const merges = (ws['!merges'] || []).map(m => ({ r1: m.s.r, r2: m.e.r, c1: m.s.c, c2: m.e.c }));
-              if (rows && rows.length) sheetMap[name] = { rows, merges };
-            });
-            resolve(sheetMap);
-          } catch (err) { reject(err); }
-        };
-        reader.onerror = () => reject(reader.error);
-        reader.readAsArrayBuffer(file);
-      });
-    }
-
+    function triggerJawaUpload() { const inp = document.getElementById('jawaFileInput'); inp.value = ''; inp.click(); }
     function readFileAsBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1919,17 +507,77 @@
         reader.readAsDataURL(file);
       });
     }
+    async function handleJawaNewsUpload(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const rawBase64 = await readFileAsBase64(file);
+      const res = await apiCall('saveJawaNewsSnapshot', sessionToken, { fileName: file.name, rawBase64, summary: {}, lists: {} });
+      renderJawaNews(res.record);
+      showToast('JAWA News saved');
+    }
+    async function loadLatestJawaNews() {
+      try { renderJawaNews(await apiCall('getLatestJawaNews', sessionToken)); } catch {}
+    }
+    function renderJawaNews(rec) {
+      jawaLatest = rec;
+      const s = rec?.summary || {};
+      document.getElementById('kpiArrivals').textContent = s.arrivalsCount || 0;
+      document.getElementById('kpiDepartures').textContent = s.departuresCount || 0;
+      document.getElementById('kpiMoves').textContent = s.villaMovesCount || 0;
+      document.getElementById('kpiRemarksTotal').textContent = s.remarksHighlightsCount || 0;
+      document.getElementById('jawaMeta').textContent = rec ? `${rec.fileName || 'Snapshot'} · ${new Date(rec.uploadedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'No JAWA News uploaded yet.';
+      const dl = document.getElementById('jawaDownloadLink');
+      if (rec?.originalFile?.downloadUrl) { dl.href = rec.originalFile.downloadUrl; dl.classList.remove('hidden'); } else dl.classList.add('hidden');
+      renderArrivalsDonut(rec);
+    }
+    function renderArrivalsDonut(rec) {
+      const s = rec?.summary || {};
+      const vals = [Number(s.arrivalsCount || 0), Number(s.departuresCount || 0), Number(s.villaMovesCount || 0)];
+      const total = vals.reduce((a, b) => a + b, 0);
+      document.getElementById('arrivalsDonutWrap').innerHTML = `<div style="font-size:13px;">Total Villas: <strong>${total}</strong> · Arr: ${vals[0]} · Dep: ${vals[1]} · Moves: ${vals[2]}</div>`;
+    }
+    function openOriginalJawaExcel() {
+      const url = jawaLatest?.originalFile?.url;
+      if (!url) return showToast('Upload a JAWA News Excel file first.');
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+    function showViewerModal(title, html, extraActionsHtml = '') {
+      minimizedWindows = minimizedWindows.filter(w => w.title !== title);
+      renderMinimizedDock();
+      activeWindow = { title, html, extraActionsHtml };
+      document.getElementById('viewerTitle').textContent = title;
+      document.getElementById('viewerActions').innerHTML = `${extraActionsHtml}<button type="button" class="btn" onclick="minimizeViewerWindow()">Minimize</button><button type="button" class="btn" onclick="closeModal('viewerModal')">Close</button>`;
+      document.getElementById('viewerBody').innerHTML = html;
+      document.getElementById('viewerModal').classList.add('open');
+    }
+    function minimizeViewerWindow() {
+      if (!activeWindow.title) return;
+      minimizedWindows.push({ ...activeWindow });
+      document.getElementById('viewerBody').innerHTML = '';
+      document.getElementById('viewerModal').classList.remove('open');
+      renderMinimizedDock();
+    }
+    function renderMinimizedDock() {
+      const wrap = document.getElementById('dockMinimizedWrap');
+      if (!minimizedWindows.length) { wrap.innerHTML = ''; return; }
+      wrap.innerHTML = '<div class="dock-sep"></div>' + minimizedWindows.map((w, i) => `<button type="button" class="dock-task" onclick="restoreWin(${i})">▢ ${escapeHtml(w.title)}</button>`).join('');
+    }
+    function restoreWin(i) {
+      const w = minimizedWindows.splice(i, 1)[0];
+      renderMinimizedDock();
+      if (w) showViewerModal(w.title, w.html, w.extraActionsHtml);
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function togglePortalFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); }
+    function escapeHtml(v) { return String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2200); }
 
-    clearStoredSessionArtifacts();
-    initMacDockMagnification();
     tickClock();
     loadLiveWeather(true);
     setInterval(tickClock, 1000);
-    setInterval(checkIdleTimeout, 1000);
-    setInterval(() => loadLiveWeather(false), 15 * 60 * 1000);
-    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(evt => window.addEventListener(evt, recordActivity, { passive: true }));
-    document.addEventListener('fullscreenchange', syncFullscreenButton);
-    window.addEventListener('pagehide', () => { if (sessionToken) { apiCall('logoutSession', sessionToken).catch(() => {}); } });
+    setInterval(() => { if (sessionToken && Date.now() - lastActivityAt >= IDLE_LIMIT_MS) signOut('timeout'); }, 1000);
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(evt => window.addEventListener(evt, () => { lastActivityAt = Date.now(); }, { passive: true }));
+    window.addEventListener('pagehide', sendLogoutBeacon);
   </script>
 </body>
 </html>
