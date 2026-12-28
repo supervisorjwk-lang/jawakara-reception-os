@@ -110,11 +110,7 @@
 
     .bottom-stack { position: fixed; left: 0; right: 0; bottom: 12px; z-index: 1200; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; padding: 0 16px; }
     .hours-ticker { pointer-events: auto; width: min(1180px, 100%); height: 36px; border-radius: 0 16px 16px 0; overflow: hidden; display: flex; align-items: stretch; background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(16px); border: 1px solid rgba(248, 113, 113, 0.7); box-shadow: 0 10px 28px rgba(185, 28, 28, 0.36); cursor: pointer; }
-    .hours-ticker.vip { border-color: rgba(251, 191, 36, 0.75); box-shadow: 0 10px 28px rgba(180, 83, 9, 0.35); }
-    .hours-ticker.info { border-color: rgba(56, 189, 248, 0.75); box-shadow: 0 10px 28px rgba(3, 105, 161, 0.35); }
     .ticker-badge { display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%); color: #ffffff; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
-    .ticker-badge.vip { background: linear-gradient(90deg, #b45309 0%, #d97706 100%); }
-    .ticker-badge.info { background: linear-gradient(90deg, #0369a1 0%, #0284c7 100%); }
     .ticker-dot { width: 7px; height: 7px; border-radius: 50%; background: #fef08a; box-shadow: 0 0 8px #fef08a; animation: pulseDot 1.6s infinite; }
     @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .ticker-clock { display: inline-flex; align-items: center; padding: 0 12px; background: var(--gold); color: #091731; font-size: 11.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0; clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%); padding-right: 18px; }
@@ -128,8 +124,6 @@
     .dock-btn { position: relative; width: 48px; height: 48px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.1); color: var(--text); font-size: 18px; font-weight: 700; cursor: pointer; flex-shrink: 0; display: grid; place-items: center; transform-origin: bottom center; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease; }
     .dock-btn::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(4px); padding: 4px 9px; border-radius: 8px; background: rgba(6, 15, 34, 0.92); border: 1px solid rgba(212, 175, 106, 0.45); color: #f6e7c6; font-size: 11px; font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.14s ease, transform 0.14s ease; }
     .dock-btn:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .dock-btn.dock-hover { transform: scale(1.38) translateY(-10px); background: rgba(212, 175, 106, 0.28); border-color: rgba(212, 175, 106, 0.72); z-index: 4; }
-    .dock-btn.dock-near { transform: scale(1.16) translateY(-4px); background: rgba(255, 255, 255, 0.18); z-index: 2; }
     .dock-sep { width: 1px; height: 30px; background: var(--border); flex-shrink: 0; margin: 0 2px; }
     .dock-task { height: 44px; padding: 0 13px; border-radius: 12px; border: 1px solid rgba(212, 175, 106, 0.55); background: rgba(212, 175, 106, 0.2); color: #f6e7c6; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -197,7 +191,7 @@
         <div class="chip" id="idlePill">10:00</div>
         <div class="chip online" id="userPill">Online</div>
         <button type="button" class="btn" id="fullscreenBtn" onclick="togglePortalFullscreen()">Fullscreen</button>
-        <button type="button" id="topAlertBtn" class="btn hidden" onclick="openAnnouncementModal()">Live Alert</button>
+        <button type="button" id="topAlertBtn" class="btn hidden" onclick="showToast('Announcement editor coming soon.')">Live Alert</button>
         <button type="button" class="btn" onclick="signOut('manual')">Sign Out</button>
       </div>
     </header>
@@ -230,8 +224,8 @@
             </div>
             <div id="jawaMeta" class="jawa-meta">No JAWA News uploaded yet.</div>
             <div class="kpi-mini-grid">
-              <div class="kpi-mini clickable" onclick="openMovementChecklist('arr')"><div class="num" id="kpiArrivals">0</div><div class="lbl">Arrival Villas</div><div class="sub-kpi vip-link" id="kpiVipArr" onclick="event.stopPropagation(); openVipModal('arr')">VIP: 0</div></div>
-              <div class="kpi-mini clickable" onclick="openMovementChecklist('dep')"><div class="num" id="kpiDepartures">0</div><div class="lbl">Departure Villas</div><div class="sub-kpi vip-link" id="kpiVipDep" onclick="event.stopPropagation(); openVipModal('dep')">VIP: 0</div></div>
+              <div class="kpi-mini clickable" onclick="showToast('Checklist view coming soon.')"><div class="num" id="kpiArrivals">0</div><div class="lbl">Arrival Villas</div><div class="sub-kpi vip-link" id="kpiVipArr" onclick="event.stopPropagation(); showToast('VIP view coming soon.')">VIP: 0</div></div>
+              <div class="kpi-mini clickable" onclick="showToast('Checklist view coming soon.')"><div class="num" id="kpiDepartures">0</div><div class="lbl">Departure Villas</div><div class="sub-kpi vip-link" id="kpiVipDep" onclick="event.stopPropagation(); showToast('VIP view coming soon.')">VIP: 0</div></div>
               <div class="kpi-mini"><div class="num" id="kpiMoves">0</div><div class="lbl">Villa Moves</div><div class="sub-kpi" id="kpiVipMove">VIP: 0</div></div>
               <div class="kpi-mini"><div class="num" id="kpiRemarksTotal">0</div><div class="lbl">Sheet Remarks</div><div class="sub-kpi" id="kpiRemarksTags">Rep 0 · CCR 0 · Own 0</div></div>
             </div>
@@ -250,7 +244,7 @@
     </main>
 
     <div class="bottom-stack">
-      <div id="liveBanner" class="hours-ticker hidden" onclick="if(currentUser?.role==='Admin')openAnnouncementModal()">
+      <div id="liveBanner" class="hours-ticker hidden" onclick="if(currentUser?.role==='Admin')showToast('Announcement editor coming soon.')">
         <div class="ticker-badge" id="tickerBadge"><span class="ticker-dot"></span>LIVE ALERT</div>
         <div class="ticker-clock" id="tickerClock">--:-- MVT</div>
         <div class="ticker-track-wrap"><div class="ticker-track" id="tickerTrack"></div></div>
@@ -319,7 +313,7 @@
 
     function postViaHiddenForm(action, args) {
       return new Promise((resolve, reject) => {
-        const frameName = 'jwk_auth_frame_' + Date.now();
+        const frameName = 'jwk_auth_frame_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
         const iframe = document.createElement('iframe');
         iframe.name = frameName;
         iframe.style.display = 'none';
@@ -336,6 +330,7 @@
         payloadInput.value = JSON.stringify({ action, args });
         form.appendChild(payloadInput);
 
+        let settled = false;
         const cleanup = () => {
           clearTimeout(timer);
           window.removeEventListener('message', onMessage);
@@ -344,15 +339,18 @@
         };
 
         const onMessage = (event) => {
+          if (settled) return;
           if (!event.data || typeof event.data !== 'object') return;
-          if (event.data.source === 'jwk-gas-auth') {
-            cleanup();
-            if (event.data.ok) resolve(event.data.result);
-            else reject(new Error(event.data.error || 'Authentication failed'));
-          }
+          if (event.data.source !== 'jwk-gas-auth') return;
+          settled = true;
+          cleanup();
+          if (event.data.ok) resolve(event.data.result);
+          else reject(new Error(event.data.error || 'Request failed'));
         };
 
         const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
           cleanup();
           reject(new Error('Form POST timed out. Open the /exec link directly or check Code.gs postMessage response.'));
         }, 15000);
@@ -365,47 +363,23 @@
     }
 
     async function apiCall(action, ...args) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 15000);
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          mode: 'cors',
-          redirect: 'follow',
-          signal: controller.signal,
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, args })
-        });
-        const text = await res.text();
-        const data = JSON.parse(text);
-        if (!res.ok || !data.ok) throw new Error(data.error || `Request failed (${res.status})`);
-        return data.result;
-      } catch (err) {
-        if (/failed to fetch|networkerror|abort|non-json/i.test(err?.message || '')) {
-          return await postViaHiddenForm(action, args);
-        }
-        throw new Error(explainFetchError(err));
-      } finally {
-        clearTimeout(timer);
-      }
+      return await postViaHiddenForm(action, args);
     }
 
     async function runApiDiagnostic() {
       const statusEl = document.getElementById('gateStatus');
+      const btn = document.getElementById('gateDiagBtn');
       statusEl.className = 'log-box auth-status';
-      statusEl.textContent = 'Testing reachability to Apps Script...';
+      statusEl.textContent = 'Testing doPost + postMessage bridge...';
+      btn.disabled = true;
       try {
-        const res = await fetch(API_URL, { method: 'GET', redirect: 'follow' });
-        const text = await res.text();
-        const looksLikeGoogleLogin = /accounts\.google\.com|ServiceLogin/i.test(text);
-        if (looksLikeGoogleLogin) {
-          statusEl.textContent = 'Endpoint requires Google sign-in. Set "Who has access" to Anyone and redeploy.';
-          return;
-        }
+        const res = await apiCall('ping');
         statusEl.className = 'log-box auth-status ok';
-        statusEl.textContent = `Endpoint reachable (HTTP ${res.status}). Sign In will try fetch() then hidden-form fallback.`;
+        statusEl.textContent = `API OK: ${res.app} (${res.time})`;
       } catch (err) {
         statusEl.textContent = explainFetchError(err);
+      } finally {
+        btn.disabled = false;
       }
     }
 
@@ -437,8 +411,6 @@
       const payload = JSON.stringify({ action: 'logoutSession', args: [sessionToken] });
       if (navigator.sendBeacon) {
         navigator.sendBeacon(API_URL, new Blob([payload], { type: 'text/plain;charset=utf-8' }));
-      } else {
-        fetch(API_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload }).catch(() => {});
       }
     }
 
@@ -530,11 +502,15 @@
     }
 
     async function openDocLibrary(category) {
-      const docs = await apiCall('listDocumentsByCategory', sessionToken, category);
-      const html = (docs || []).length
-        ? docs.map(d => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid rgba(255,255,255,0.14);border-radius:10px;margin-bottom:8px;"><strong>${escapeHtml(d.name)}</strong><a class="btn gold" href="${escapeHtml(d.url)}" target="_blank" rel="noopener">Open PDF</a></div>`).join('')
-        : '<p>No PDFs found.</p>';
-      showViewerModal(category === 'info' ? 'Documents' : 'FO SOPs', `<div style="overflow:auto;flex:1;">${html}</div>`);
+      try {
+        const docs = await apiCall('listDocumentsByCategory', sessionToken, category);
+        const html = (docs || []).length
+          ? docs.map(d => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid rgba(255,255,255,0.14);border-radius:10px;margin-bottom:8px;"><strong>${escapeHtml(d.name)}</strong><a class="btn gold" href="${escapeHtml(d.url)}" target="_blank" rel="noopener">Open PDF</a></div>`).join('')
+          : '<p>No PDFs found.</p>';
+        showViewerModal(category === 'info' ? 'Documents' : 'FO SOPs', `<div style="overflow:auto;flex:1;">${html}</div>`);
+      } catch (err) {
+        showToast(err.message || 'Could not load documents.');
+      }
     }
 
     function triggerJawaUpload() { const inp = document.getElementById('jawaFileInput'); inp.value = ''; inp.click(); }
