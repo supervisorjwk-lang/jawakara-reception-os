@@ -6,45 +6,31 @@
   <title>Jawakara Reception OS</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #071329;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-    .fallback {
-      position: fixed;
-      right: 10px;
-      bottom: 10px;
-      z-index: 20;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(7, 19, 41, 0.85);
-      border: 1px solid rgba(212, 175, 106, 0.5);
-      color: #f6e7c6;
-      font-size: 11px;
-      text-decoration: none;
+    html, body { width: 100%; height: 100%; background: #071329; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+    .wrap { position: relative; width: 100%; height: 100%; }
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .open-btn {
+      position: fixed; right: 12px; bottom: 12px; z-index: 20;
+      padding: 8px 12px; border-radius: 999px;
+      background: rgba(7, 19, 41, 0.9); color: #f6e7c6;
+      border: 1px solid rgba(212, 175, 106, 0.6);
+      font-size: 12px; font-weight: 600; text-decoration: none;
     }
   </style>
 </head>
 <body>
-  <iframe
-    src="https://script.google.com/macros/s/AKfycbxXPUjk_7x7GGg8z1aPyzZv1O1tGSWeLgRvjKkLOtErSuT3cvjfj4i4b5hfYkzxSkqbHg/exec"
-    allow="fullscreen; clipboard-read; clipboard-write"
-    allowfullscreen
-  ></iframe>
-  <a
-    class="fallback"
-    href="https://script.google.com/macros/s/AKfycbxXPUjk_7x7GGg8z1aPyzZv1O1tGSWeLgRvjKkLOtErSuT3cvjfj4i4b5hfYkzxSkqbHg/exec"
-    target="_blank"
-    rel="noopener noreferrer"
-  >Direct Link</a>
+  <div class="wrap">
+    <iframe
+      src="https://script.google.com/macros/s/AKfycbxXPUjk_7x7GGg8z1aPyzZv1O1tGSWeLgRvjKkLOtErSuT3cvjfj4i4b5hfYkzxSkqbHg/exec"
+      allow="fullscreen; clipboard-read; clipboard-write"
+      allowfullscreen
+    ></iframe>
+    <a
+      class="open-btn"
+      href="https://script.google.com/macros/s/AKfycbxXPUjk_7x7GGg8z1aPyzZv1O1tGSWeLgRvjKkLOtErSuT3cvjfj4i4b5hfYkzxSkqbHg/exec"
+      target="_blank"
+      rel="noopener noreferrer"
+    >Open in Safari</a>
+  </div>
 </body>
 </html>
