@@ -331,11 +331,16 @@
         form.appendChild(payloadInput);
 
         let settled = false;
+        let popup = null;
+        let popupWatch = null;
+
         const cleanup = () => {
           clearTimeout(timer);
+          clearInterval(popupWatch);
           window.removeEventListener('message', onMessage);
           iframe.remove();
           form.remove();
+          try { if (popup && !popup.closed) popup.close(); } catch (_) {}
         };
 
         const onMessage = (event) => {
@@ -350,10 +355,37 @@
 
         const timer = setTimeout(() => {
           if (settled) return;
+          try {
+            const popupName = 'jwk_auth_popup_' + Date.now();
+            popup = window.open('', popupName, 'width=440,height=300');
+            if (popup) {
+              form.target = popupName;
+              form.submit();
+
+              popupWatch = setInterval(() => {
+                if (settled) return;
+                if (popup.closed) {
+                  settled = true;
+                  cleanup();
+                  reject(new Error('Auth window closed before replying. Check Apps Script Executions.'));
+                }
+              }, 400);
+
+              setTimeout(() => {
+                if (!settled) {
+                  settled = true;
+                  cleanup();
+                  reject(new Error('Popup POST timed out. Check Apps Script Executions.'));
+                }
+              }, 12000);
+              return;
+            }
+          } catch (_) {}
+
           settled = true;
           cleanup();
-          reject(new Error('Form POST timed out. Open the /exec link directly or check Code.gs postMessage response.'));
-        }, 15000);
+          reject(new Error('Form POST timed out and popup was blocked. Allow popups for this site or test /exec directly.'));
+        }, 6000);
 
         window.addEventListener('message', onMessage);
         document.body.appendChild(iframe);
